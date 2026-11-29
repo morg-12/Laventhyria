@@ -59,8 +59,35 @@ label alvaBreak2:
                 "I don't know.":
                     r1 "I guess you probably wouldn't, huh..."
                     r1 "I suppose this isn't quite the kind of thing most would care about, especially since they are just some old people from a millenium ago to most."
+                    if (p1genterm != "they"):
+                        $ word = "is"
+                    else:
+                        $ word = "are"
+                    r1 "{size = 14}I had hoped that [p1genterm] would be willing to talk with me about it, but I guess [p1genterm] [word]n't interested..."
+                    $ al.aff -= 0.1
+                    r1 "Well, thanks for listening to me anyway."
             play sound "Bell.ogg"
             r1 "Oh! It seems that our time together has come to a close for today."
             r1 "I at least found our conversation to be quite entertaining, and I hope that it was so for you as well."
+            if (word != "is" or word != "are"):
+                $ al.aff += 0.1
+            jump bedroom
+        "What's life like as a member of a deposed royal family?":
+            r1 "You really don't hold back much, do you?"
+            r1 "It's not a bad question, though I don't think I've ever really thought of it like that."
+            r1 "Well, let's see. We live in a manor house, and our lands are pretty sizable, so we're probably better off than deposed royal families in other nations. I've heard that in other places, they sometimes decapitate them or burn them at the stake."
+            r1 "It's usually either that or they reside in house arrest. If they're let out, it's usually to live in exile abroad or in the country or something, as members of the common people."
+            r1 "But then again, I suppose our nation's not exactly the most usual in how they were deposed, or in what happened after."
+            r1 "After all, how many revolutions end up with an assembly of the commoners, the nobles, and a merchant family ruling over the nation, and how many have had that merchant family overthrow the assembly and declare a state of emergency that conveniently allows them to establish their own order?"
+            pause 1.0
+            r1 "Come to think of it, a lot of revolutions probably have some kind of backer, right? They've got to get money, weapons... All that has to come from somewhere."
+            r1 "I guess with revolution that made Laventhyria, that wasn't as much of a problem, since the nobles were also revolting, but even then, they still needed the power the Levants held over commerce to get the win."
+            r1 "In a more standard 'People's Revolution', in which the revolutionaries are the common people revolting against the monarchy and the system that keeps them oppressed, a backer likely becomes all the more necessary."
+            r1 "But what motivates such a sponsor to provide their own funds, their training, perhaps even their soldiers? Some might call it altruism or acting 'out of the goodness of their heart', but I don't believe that they would sponsor a change in government without their own motives."
+            r1 "Perhaps the old government taxes their business too much, or it isn't as friendly to their interests. Perhaps, by inciting a revolt, they can soften up some tough meat they've had their eye on, if you get what I mean."
+            r1 "Maybe they've got a personal or familial grudge against the current rulers, or maybe they wanna prove their strength. Point is, there's always a reason why someone does something big, especially as big as backing a revolution."
+            r1 "If we don't know why they're doing this, how can we know that the revolution will, in fact, serve the people?"
+        "Never mind.":
+            $ al.refused()
     "This text is a placeholder. Please proceed to the bedroom."
     jump bedroom    

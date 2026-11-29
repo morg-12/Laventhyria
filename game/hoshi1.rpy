@@ -173,3 +173,5 @@ label hoBreak1:
                     r3 "If you end up changing your mind or something, please tell me!"
                     r3 "Bye for now!"
                     jump break_1
+        "Never mind":
+            $ ho.refused()

@@ -167,9 +167,4 @@ label alvaBreak1:
             $ al.aff += 0.05
             jump bedroom
         "Never mind.":
-            r1 "Seriously? You come over to talk to me, then end it off immediately with 'Never mind.'?"
-            $ al.show("pout",genpos,dis,True)
-            r1 "Fine. Whatever. See if I care."
-            $ al.aff -= 0.1
-            $ al.denied = true
-            jump break_1
+            $ al.refused()

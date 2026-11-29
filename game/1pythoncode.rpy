@@ -58,7 +58,6 @@ init python:
         fracRight = j/len(boolvarsList)
         rights = [j,fracRight]
         return rights
-        
     class Char:
         ima  = None
         taskNum = 0
@@ -72,7 +71,7 @@ init python:
         oathBound = False
         oathBreak = False
         numRuns = 0
-        def __init__(self, idNum, gen, name, filepath, folder, isL2D, isGenChangeable, canBib, bass, genChooser, isIma = False, customFallback = "noFall"):
+        def __init__(self, idNum, gen, name, filepath, folder, isL2D, isGenChangeable, canBib, bass, genChooser, refusedList = [], isIma = False, customFallback = "noFall"):
             self.name = name
             self.idNum = idNum
             # Used as a unique identification number to differentiate between models of the same name
@@ -143,6 +142,15 @@ init python:
             # Used for testing if genChooser was working properly
             if(hasTrans):
                 renpy.with_statement(wi,always=True)
+        def refused(self):
+            for phrase in self.refusedList:
+                self.say(phrase)
+            if (self.name != "Hoshi"):
+                self.show("pout",genpos,dis,True)
+                self.say("Fine. Whatever. See if I care.")
+            self.aff -= 0.1
+            self.denied = true
+            renpy.jump("break_"+str(day))
         def run(self, speed = 32.0):
             moveLeftIn = MoveTransition(16.0/speed,enter = offscreenleft)
             moveRightIn = MoveTransition(16.0/speed, enter = offscreenright)

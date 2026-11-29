@@ -229,14 +229,4 @@ label gwyBreak1:
                         "Break Menu":
                             jump break_1
         "Never mind.":
-            r2 "Really?\nReally?"
-            r2 "You come all the way over to me."
-            r2 "You ask to speak with me during MY BREAK."
-            r2 "And you have the nerve."
-            r2 "THE SHEER NERVE."
-            r2 "To end it off immediately with 'Never mind.'?"
-            $ gw.show("pout",genpos,dis,True)
-            r2 "Fine. Whatever. See if I care."
-            $ gw.aff -= 0.1
-            $ gw.denied = true
-            jump break_1
+            $ gw.refused()
