@@ -30,7 +30,7 @@ label alvaBreak2:
             r1 "I hold this legacy upon my shoulders. A legacy of conquest, of struggle, of defeat and resurgence."
             p "I... see."
             r1 "No, I don't think you do, but it's fine. I would consider you lucky, in fact, not to understand. It is a heavy burden, to hold a crown, and even more still to keep it. I pray that you shall never need to know such pain."
-            r1 "But to answer your question, I have not travelled too much. Mainly to the capital region and the surrounding provinces, and now, here in the heart of the Hyrian Plateau."
+            r1 "But to answer your question, I have not travelled too much. Mainly to the capital region and the surrounding provinces, and now, here in the heart of Hyria."
             r1 "This site, where long ago, my ancestors swore an oath to each other, to unite their houses, their realms, and themselves, and to maintain said unity forevermore, is probably the farthest I have been from my homeland of Skorg. I think back in the day, this would have actually been Miloquis territory."
             r1 "It is sort of funny how the Levants gave us Skorg and kept Miloquis for themselves, when we are the House of Miloquis. Amusing, yet somehow not."
             r1 "I wonder, though... Sworn as they were to be bound for eternity, did my ancestors tire of each other's presence? Or was such tiredness never an option for them?"
@@ -43,6 +43,9 @@ label alvaBreak2:
                     r1 "I wonder how it feels, to have a political marriage. Do they feel like they would rather be with someone else? Is it painful, to wake up and see a face besides that of the one you find beloved?"
                     r1 "I hope that I never have to experience something like that, if that really is how it feels."
                     r1 "However, if it is what is necessary to maintain our realm, I suppose that my duties would come before my own thoughts on the matter."
+                    p "Really?"
+                    r1 "W-well, I haven't really found anyone for whom I experience such emotions, so I don't know how I would feel about the matter..."
+                    r1 "Maybe I would resist it, if I did have such a person."
                 "I think they wanted to be together, even before politics came into the picture.":
                     r1 "I certainly think that it would be nice, at the very least. After all, who amongst those who do count another as their beloved would not wish to spend a lifetime with them?"
                     r1 "Besides, marriages for love were not nonexistent in the day, even if they were uncommon. There were even some rather prominent ones. I believe in one of the surrounding nations at the time, the Queen had wed a commoner. There was some outrage then, as was common for the day, but I think that it is nice."
@@ -53,5 +56,11 @@ label alvaBreak2:
                     r1 "I would hope, however, that my ancestors were together of their own emotion and volition."
                     r1 "That, I believe, would be the best outcome."
                     r1 "Of course, it's not like I can know for sure, but I at least hope that they were happy together, even if they did not come together at first for each other."
+                "I don't know.":
+                    r1 "I guess you probably wouldn't, huh..."
+                    r1 "I suppose this isn't quite the kind of thing most would care about, especially since they are just some old people from a millenium ago to most."
+            play sound "Bell.ogg"
+            r1 "Oh! It seems that our time together has come to a close for today."
+            r1 "I at least found our conversation to be quite entertaining, and I hope that it was so for you as well."
     "This text is a placeholder. Please proceed to the bedroom."
     jump bedroom    

@@ -18,9 +18,50 @@ screen quicktime(choices,time,labels):
 # A basic screen for quicktime events. May add to it later.
 # Ensure that the number of labels is equal to the number of choices, plus one label at the end in case of failure. time must be a double.
     vbox:
+        xalign 0.5 
+        yalign 0.5
         for i, choice in enumerate(choices):
-            textbutton choice action Jump(labels[i]) xalign 0.5 yalign 0.5
+            textbutton choice action Jump(labels[i]) xalign 0.5
     timer time action Jump(labels[len(labels)-1])
+screen multitapquicktime(choices,time,labels,numTaps):
+    default timTaps = [0 for a in range(len(choices))]
+    default maxTaps = -1
+    default maxTappedInd = -1
+    default timeDone = false
+    default dupeTapInds = []
+    if not timeDone:
+        vbox:
+            yalign 0.5
+            xalign 0.5
+            for i, choice in enumerate(choices):
+                textbutton choice action [Function(timTaps.__setitem__,i,timTaps[i]+1), Function(renpy.restart_interaction)]
+        timer time action SetScreenVariable("timeDone", true)
+    else:
+        for i, taps in enumerate(timTaps):
+            if (taps > maxTaps):
+                $ maxTaps = taps
+                $ maxTappedInd = i
+                $ dupeTapInds = [i]
+            elif (taps == maxTaps):
+                $ dupeTapInds.append(i)
+        if(maxTaps<numTaps):
+            $ renpy.jump(labels[len(labels)-1])
+        elif len(dupeTapInds)>1:
+            vbox:
+                align(0.5,0.2)
+                text "Select the option which you prefer most.":
+                    size 100
+                    color "#cc0000"
+                    font "NotoSerifDisplay-VariableFont_wdth,wght.ttf"
+            vbox:
+                xalign 0.5
+                yalign 0.5
+                for ind in dupeTapInds:
+                    textbutton choices[ind] action Jump(labels[ind])
+        else:
+            $ renpy.jump(labels[maxTappedInd])
+                
+    
 screen death(buttonNames,jumpLabels,deathMessage):
 # A basic attempt at making a death screen.
     modal True
