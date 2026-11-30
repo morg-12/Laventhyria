@@ -81,12 +81,44 @@ label alvaBreak2:
             r1 "After all, how many revolutions end up with an assembly of the commoners, the nobles, and a merchant family ruling over the nation, and how many have had that merchant family overthrow the assembly and declare a state of emergency that conveniently allows them to establish their own order?"
             pause 1.0
             r1 "Come to think of it, a lot of revolutions probably have some kind of backer, right? They've got to get money, weapons... All that has to come from somewhere."
-            r1 "I guess with revolution that made Laventhyria, that wasn't as much of a problem, since the nobles were also revolting, but even then, they still needed the power the Levants held over commerce to get the win."
-            r1 "In a more standard 'People's Revolution', in which the revolutionaries are the common people revolting against the monarchy and the system that keeps them oppressed, a backer likely becomes all the more necessary."
-            r1 "But what motivates such a sponsor to provide their own funds, their training, perhaps even their soldiers? Some might call it altruism or acting 'out of the goodness of their heart', but I don't believe that they would sponsor a change in government without their own motives."
-            r1 "Perhaps the old government taxes their business too much, or it isn't as friendly to their interests. Perhaps, by inciting a revolt, they can soften up some tough meat they've had their eye on, if you get what I mean."
-            r1 "Maybe they've got a personal or familial grudge against the current rulers, or maybe they wanna prove their strength. Point is, there's always a reason why someone does something big, especially as big as backing a revolution."
-            r1 "If we don't know why they're doing this, how can we know that the revolution will, in fact, serve the people?"
+            menu:
+                "Would you like to use the Taskbringer?"
+                "Yes":
+                    $ renpy.say(r1,al.taskHandler())
+                    r1 "Wow, I went off on a bit of a tangent there. I guess I should try and keep my thoughts under control."
+                "No":
+                    r1 "I guess with revolution that made Laventhyria, that wasn't as much of a problem, since the nobles were also revolting, but even then, they still needed the power the Levants held over commerce to get the win."
+                    r1 "In a more standard 'People's Revolution', in which the revolutionaries are the common people revolting against the monarchy and the system that keeps them oppressed, a backer likely becomes all the more necessary."
+                    r1 "But what motivates such a sponsor to provide their own funds, their training, perhaps even their soldiers? Some might call it altruism or acting 'out of the goodness of their heart', but I don't believe that they would sponsor a change in government without their own motives."
+                    r1 "Perhaps the old government taxes their business too much, or it isn't as friendly to their interests. Perhaps, by inciting a revolt, they can soften up some tough meat they've had their eye on, if you get what I mean."
+                    r1 "Maybe they've got a personal or familial grudge against the current rulers, or maybe they wanna prove their strength. Point is, there's always a reason why someone does something big, especially as big as backing a revolution."
+                    r1 "If we don't know why they're doing this, how can we know that the revolution will, in fact, serve the people? After all, if some rich person's helping out the revolution, there's going to be conditions to it. Conditions that could jeopardize the equality they've fought for."
+                    r1 "A self-funded revolution could be pretty bad, too. Even if it's not funded by external sponsors, we really need to look at who's bringing the money. If it's one or two people within the revolution, who's to say they won't try and hold that against the new government?"
+                    r1 "Leading a revolution must be difficult, at least if you're worried about keeping it on track. How would you even gather funds for a revolution?"
+                    p "Couldn't they steal some of the things they need? Like raiding a government armory or something?"
+                    r1 "I hadn't thought of that, actually! But if they're stealing weapons, they're probably going to need weapons to get in and get more. How would they source those without money, and where would that money come from?"
+                    r1 "I guess I sort of don't quite trust revolutions that much, even if it would be for the good of the nation as a whole."
+                    r1 "After all, we had a revolution, one that deposed my family, and things are arguably even worse now as a result, at least for the common people."
+                    r1 "Oh, wait, weren't you asking me about how my life is like? How did I end up talking about revolutions?"
+            r1 "Anyway, back to my family. I believe we lived in hiding for a bit after the revolution, until the old head of the House of Levant died and his son took control."
+            r1 "Well, I say we, but it was really just my great-great-great-... well, some number of greats grandmother. Apparently, her elder sister and their mother, the Queen, both died while escaping from said head of the House of Levant. I think they called him Philocrates."
+            r1 "Well, anyway, after he died, she revealed herself as the last surviving member of the royal house. At this point, the revolution had been over, and with Philocrates's death, not too many people cared about her."
+            r1 "Shortly after that, the members of the Assembly started dying off, while the Levants declared a state of emergency and seized power. When they started securing their administration and establishing their noble subordinates and all that, she was a pretty good candidate."
+            r1 "Even after a mass revolt, the old royalty would still have its supporters, and if she swore a vow of alleigance to the Levant crown, they'd likely follow her. Plus, she gets a county of her own. Pretty nice deal on both sides."
+            r1 "So yeah! We've been nobility since about when the Levants created their nobility system, and we've managed to stay there since! We do have a bunch of branch families, but they usually live in smaller residences in Skorg or sometimes in other counties."
+            r1 "We do have quite a few servants, although the Levants do restrict how many we can have due to fears that we might build up an army of our own."
+            r1 "At some point, we dropped the Skorg from our house name, which is a bit funny since we don't control Miloquis anymore. I do hear people spreading rumors or talking about how terrible our family was, but I don't blame them."
+            r1 "Our ancestors ruined a lot of people's lives, and it's understandable if they're still bitter. It does help that a lot more bitterness nowadays is towards the Levants and the wealthy, though we have remained part of that wealthy group."
+            r1 "We have had a few times when we've almost fallen out of the nobility, though we've always recovered. I think our house is in a high point right now, in terms of funds."
+            play sound "Bell.ogg"
+            r1 "Well, the break has ended. I suppose I'll be seeing you another time, then. Farewell for now!"
+            $ al.aff += 1
+            jump bedroom
+        "What do you like?":
+            r1 "What... do I like?"
+            p "Yeah! Like, is there something you find really interesting or fun to do?"
+            r1 "I'm not quite sure... I guess history's a think I like to talk about, but I'm not sure if I like it or I just know a lot about it."
+            r1 "I suppose I enjoy watching theatrical plays and the like. "
         "Never mind.":
             $ al.refused()
     "This text is a placeholder. Please proceed to the bedroom."
