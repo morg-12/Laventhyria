@@ -129,32 +129,7 @@ label alvaBreak1:
             menu:
                 "We won't! They barely ever check up there, anyway.":
                     r1 "If you say so, but if we get in trouble, I'm pinning it all on you."
-                    scene bg_rooftop
-                    $ al.show(idle,lefpos,dis,True)
-                    $ player.show(idle,ripos,dis,True)
-                    r1 "Huh, you're right! It really was that easy."
-                    p "Yup! There's a pretty nice view up here, too!"
-                    "The two of you lay down on the floor and stare up at the sky."
-                    r1 "It really is a pretty sky, huh?"
-                    p "Sure is!"
-                    r1 "I wonder what it would look like at night..."
-                    p "So do I..."
-                    pause 0.5
-                    r1 "Maybe we should come up here sometime at night?"
-                    p "Ah, acting a bit daring, are we?"
-                    r1 "No, it's just..."
-                    r1 "Well..."
-                    r1 "It could be a nice experience, right?"
-                    menu:
-                        "It could be fun to bring along some of the others, too, right?":
-                            pause 0.5
-                            r1 "Oh, right!"
-                            r1 "Yeah, we could bring them..."
-                        "True.":
-                            r1 "Maybe sometime, I'll invite you up here!"
-                            p "Maybe!"
-                    $ al.aff += 0.2
-                    jump bedroom
+                    jump expression "alvaRoof"+str(al.roofVisits+1)
                 "I guess you're right...":
                     r1 "It's a bit disappointing, I suppose, but it's probably better to be safe."
                     jump break_1
@@ -168,3 +143,31 @@ label alvaBreak1:
             jump bedroom
         "Never mind.":
             $ al.refused()
+label alvaRoof1:
+    scene bg_rooftop
+    $ al.show("idle",lefpos,dis,True)
+    $ player.show("idle",ripos,dis,True)
+    r1 "Huh, you're right! It really was that easy."
+    p "Yup! There's a pretty nice view up here, too!"
+    "The two of you lay down on the floor and stare up at the sky."
+    r1 "It really is a pretty sky, huh?"
+    p "Sure is!"
+    r1 "I wonder what it would look like at night..."
+    p "So do I..."
+    pause 0.5
+    r1 "Maybe we should come up here sometime at night?"
+    p "Ah, acting a bit daring, are we?"
+    r1 "No, it's just..."
+    r1 "Well..."
+    r1 "It could be a nice experience, right?"
+    menu:
+        "It could be fun to bring along some of the others, too, right?":
+            pause 0.5
+            r1 "Oh, right!"
+            r1 "Yeah, we could bring them..."
+        "True.":
+            r1 "Maybe sometime, I'll invite you up here!"
+            p "Maybe!"
+    $ al.aff += 0.2
+    $ al.roofVisits += 1
+    jump bedroom

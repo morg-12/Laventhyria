@@ -1,4 +1,5 @@
 label alvaBreak2:
+    $ al.show("idle",genpos,dis,true)
     r1 "Hello once again, [pname]. It's nice to meet you."
     if (hallBanned):
         r1 "I'm glad to see you doing well, especially after the incident this morning."
@@ -112,14 +113,87 @@ label alvaBreak2:
             r1 "We have had a few times when we've almost fallen out of the nobility, though we've always recovered. I think our house is in a high point right now, in terms of funds."
             play sound "Bell.ogg"
             r1 "Well, the break has ended. I suppose I'll be seeing you another time, then. Farewell for now!"
-            $ al.aff += 1
+            $ al.aff += 0.1
             jump bedroom
         "What do you like?":
             r1 "What... do I like?"
             p "Yeah! Like, is there something you find really interesting or fun to do?"
             r1 "I'm not quite sure... I guess history's a think I like to talk about, but I'm not sure if I like it or I just know a lot about it."
-            r1 "I suppose I enjoy watching theatrical plays and the like. "
+            r1 "I suppose I enjoy watching theatrical plays and the like. It's quite nice to be able to watch people act out a story like that."
+            r1 "I would like to do such a thing as well. After all, I like telling stories, and it always seems like the actors are enjoying themselves. I'm unsure if my acting would be good enough, though."
+            r1 "Theatre, I suppose, would be something that I like, then. I've never acted before, though, so I doubt I could produce anything of any actual value."
+            p "I'm-"
+            r1 "There's no need, I assure you. I may improve, or I may not. Regardless, I will continue try my hand at it. After all, what is life if you don't have anything to put effort into?"
+            r1 "Perhaps it's not the most impressive of attitudes, but it's how I feel about it. It may end up being a waste of my time, as I am sometimes told, but what else would I use that time for?"
+            r1 "I'll end up as Countum Alva Miloquis of Skorg all the same, so I might as well have a bit of fun in my youth."
+            p "That's an impressive mindset."
+            r1 "Really? I don't believe the same, but I suppose it's just a matter of perspective. Maybe you can see something that I'm missing."
+            r1 "The sky seems to be growing dark now, so I expect that we shall be expected to retire soon."
+            play sound "Bell.ogg"
+            r1 "Right on cue. Thank you for keeping me company, and I hope to see you again tomorrow."
+            $ al.aff += 0.1
+            jump bedroom
+        "We could go up to the rooftop?":
+            r1 "Isn't it off limits?"
+            p "Well, it is, but from what I've heard, the lock's pretty old and rusty."
+            r1 "Hmm..."
+            r1 "I don't know..."
+            r1 "What if we get caught?"
+            menu:
+                "We won't! They barely ever check up there, anyway.":
+                    r1 "If you say so, but if we get in trouble, I'm pinning it all on you."
+                    jump expression "alvaRoof"+str(al.roofVisits+1)
+                "I guess you're right...":
+                    r1 "It's a bit disappointing, I suppose, but it's probably better to be safe."
+                    jump break_2
+        "I'm not sure.":
+            r1 "I'm not quite sure what to talk about either."
+            r1 "I guess sitting together in silence isn't the worst thing to be doing, though. It's peaceful, even here in the classroom."
+            "The two of you sit together in silence."
+            "Minutes pass like seconds as the two of you sit next to each other."
+            "The sky outside is soon a burning red."
+            r1 "It certainly is beautiful out there."
+            p "That it is."
+            play sound "Bell.ogg"
         "Never mind.":
             $ al.refused()
     "This text is a placeholder. Please proceed to the bedroom."
     jump bedroom    
+label alvaRoof2:
+    scene bg_rooftop
+    $ al.show("idle",lefpos,dis,true)
+    $ player.show("idle",ripos,dis,true)
+    r1 "Looks like they haven't fixed it. I wonder, do they even know that it's broken?"
+    p "That's a good question. Surely they must, right?"
+    pause 0.5
+    p "Regardless, we're back up here again."
+    r1 "That we are. What a view it is!"
+    p "I never cease to be surprised by its beauty."
+    r1 "The sky sure is beautiful, but so is the land below, don't you think?"
+    p "I don't think I noticed that there was land below, but it really is a sight, huh?"
+    r1 "It's views like these that really remind you that this was a palace once. Can you imagine? The royals probably lounged up here, on this very rooftop!"
+    p "It must have been quite relaxing. The sun's rays upon them as they looked out at the palace grounds before them, the pool's water glistening."
+    p "And beyond that, the capital. Its streets sprawl before us, and the people look like ants from this distance."
+    r1 "And even beyond that, you can see the faintest outline of the river that surrounds us."
+    p "Wait, that's a river? I thought it was a lake!"
+    r1 "Makes sense. After all, they rerouted the Asotranial River to go all the way around the city and its islands before entering into the nearby Lake Alapethros."
+    p "Wow! You really know a lot about this area, huh?"
+    r1 "I mean, it's only natural, seeing as this was once the heart of my family's territory. I was also taught a lot about the country and its geography as a child, since that's always useful to know."
+    p "Wow... I'm starting to realize how little I actually know about all of that."
+    r1 "It's okay! You can count on me if you ever get..."
+    pause 0.5
+    r1 "Wait, I'm actually not the best with directions."
+    p "Wait, really? Even with all you know about how the nation looks?"
+    r1 "I mean, I know all of that, but I can't really put it into practice all that well. It's a bit of an embarassing thing, actually..."
+    p "Hopefully we don't get lost anytime soon, then..."
+    r1 "I would hope that we don't ever get lost, but you never know what'll happen, I suppose."
+    p "Hopefully we have someone there to give us directions and stuff. I wonder if I'll be able to get us back if we do end up getting lost..."
+    r1 "Maybe you could, but I'd still hope we have someone we know is good with directions around, just in case."
+    p "True..."
+    play sound "Bell_roof.ogg"
+    p "Wait, it's seriously this late already?"
+    r1 "I guess it is. Well, bye!"
+    p "Bye!"
+    $ al.aff += 0.2
+    $ al.roofVisits += 1
+    jump bedroom

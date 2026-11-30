@@ -71,6 +71,7 @@ init python:
         oathBound = False
         oathBreak = False
         numRuns = 0
+        roofVisits = 0
         def __init__(self, idNum, gen, name, filepath, folder, isL2D, isGenChangeable, canBib, bass, genChooser, refusedList = [], isIma = False, customFallback = "noFall"):
             self.name = name
             self.idNum = idNum
