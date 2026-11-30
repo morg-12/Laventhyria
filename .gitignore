@@ -27,3 +27,5 @@
 **/.DS_Store
 **/status.json
 **/status2.json
+/game/_mcp/*
+/game/_mcp/status.json
