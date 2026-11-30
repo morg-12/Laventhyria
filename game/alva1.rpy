@@ -1,9 +1,7 @@
 label alvaBreak1:
     $ al.show("idle",genpos,dis,True)
     if (al.denied):
-        r1 "Did you not say earlier that you had no interest in speaking with me?"
-        r1 "Regardless, I do not believe that I have any interest in speaking to you."
-        r1 "Come back tomorrow, and I may have changed my mind."
+        $ al.refuse()
         jump break_1
     if(al.aff < 0.0):
         r1 "Ah, it's you. The one who called me weird. [pname.capitalize()], right?"

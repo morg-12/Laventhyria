@@ -2,16 +2,24 @@ define false = False
 define true = True
 define config.menu_include_disabled = true
 default p = Character("[pname]")
+default pA = Character("[pname]",kind = nvl)
 define g = Character("Garlic Bread")
+define gA = Character("Garlic Bread",kind = nvl)
 default dmpcolor = "#eec2ff"
 default dpc = Character("[dname]", color = dmpcolor)
+default dpcA = Character("[dname]", kind = nvl, color = dmpcolor)
 # It's defaulted so it can change to be Avatar of the Garlic Bread and the color can change to #733b40 when it does that.
 default dname = "Lily"
 define r1 = Character("Alva")
+default aA = Character("Alva",kind = nvl)
 define r2 = Character("Gwynedd")
+define gA = Character("Gwynedd",kind = nvl)
 define r3 = Character("Hoshi")
+define hA = Character("Hoshi",kind = nvl)
 define unk = Character("???")
+define uA = Character("???",kind = nvl)
 define t = Character("Teacher")
+define tA = Character("Teacher",kind = nvl)
 default pname = "Insert player name here."
 default p1sub = ""
 default p1obj = ""

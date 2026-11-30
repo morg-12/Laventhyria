@@ -1,10 +1,7 @@
 label hoBreak1:
     $ ho.show("idle",genpos,dis,true)
     if (ho.denied):
-        r3 "I thought you said you didn't want to talk with me?"
-        r3 "I'd probably be too annoying anyway..."
-        r3 "I would appreciate if you could please leave me alone for today..."
-        jump break_1
+        $ ho.refuse()
     if (ho.aff < 0.0):
         r3 "Oh, you've come to talk to me..."
         r3 "Sorry for being annoying earlier..."

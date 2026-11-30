@@ -1,5 +1,8 @@
 label alvaBreak2:
     $ al.show("idle",genpos,dis,true)
+    if (al.denied):
+        $ al.refuse()
+        jump break_1
     r1 "Hello once again, [pname]. It's nice to meet you."
     if (hallBanned):
         r1 "I'm glad to see you doing well, especially after the incident this morning."

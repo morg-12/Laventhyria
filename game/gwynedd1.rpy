@@ -1,9 +1,6 @@
 label gwyBreak1:
     if (gw.denied):
-        r2 "Didn't you say you weren't interested in talking to me?"
-        r2 "Well, I'm not interested in talking to you."
-        r2 "Come back tomorrow and maybe I'll have changed my mind."
-        jump break_1
+        $ gw.refuse()
     $ gw.show("idle",genpos,dis,True)
     if (gw.aff < 0.0):
         r2 "Hello again. Scum of the Earth, was it? Oh, wait, no, your name was [pname]. I had almost forgotten because of your behavior."

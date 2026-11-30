@@ -58,6 +58,25 @@ init python:
         fracRight = j/len(boolvarsList)
         rights = [j,fracRight]
         return rights
+    def jealousy(spokenId):
+        if(al.aff >= 2.0 and al.idNum != spokenId):
+            renpy.say(r1,"You'd really betray me? Just like that? After everything we've done together?")
+            al.aff -= 0.1
+        if(gw.aff >= 2.0 and gw.idNum != spokenId):
+            renpy.say(r2,"Oh, so you're more willing to be with them than me? You'd throw everything we have away for them?")
+            gw.aff -= 0.1
+        if(ho.aff >= 2.0 and ho.idNum != spokenId):
+            renpy.say(hA,"I thought we had something, you and I...")
+            renpy.say(hA,"But then you abandoned me to go frolic with them...")
+            renpy.say(hA,"How could you be so cruel?")
+            renpy.say(hA,"How could you act with such callous disregard towards my emotions?")
+            renpy.say(hA,"After all we've been through...")
+            for i in range(6):
+                renpy.say(hA,"How could you?")
+            renpy.say(hA,"HOW COULD YOU???")
+            ho.aff -= 0.3
+            nvl_clear()
+            
     class Char:
         ima  = None
         taskNum = 0
@@ -72,7 +91,8 @@ init python:
         oathBreak = False
         numRuns = 0
         roofVisits = 0
-        def __init__(self, idNum, gen, name, filepath, folder, isL2D, isGenChangeable, canBib, bass, genChooser, refusedList = [], isIma = False, customFallback = "noFall"):
+        numDenials = 0
+        def __init__(self, idNum, gen, name, filepath, folder, isL2D, isGenChangeable, canBib, bass, genChooser, refusedList = [], denialList = [], isIma = False, customFallback = "noFall"):
             self.name = name
             self.idNum = idNum
             # Used as a unique identification number to differentiate between models of the same name
@@ -145,12 +165,26 @@ init python:
                 renpy.with_statement(wi,always=True)
         def refused(self):
             for phrase in self.refusedList:
-                self.say(phrase)
-            if (self.name != "Hoshi"):
+                renpy.say(self.name,phrase)
+            if (self.idNum != "004"):
                 self.show("pout",genpos,dis,True)
-                self.say("Fine. Whatever. See if I care.")
+                renpy.say(self.name,"Fine. Whatever. See if I care.")
             self.aff -= 0.1
             self.denied = true
+            renpy.jump("break_"+str(day))
+        def refuse(self):
+            if (self.idNum != "004"):
+                for phrase in self.denialList:
+                    renpy.say(self.name,phrase)
+            else:
+                for i, lis in enumerate(self.denialList):
+                    if (i==self.numDenials):
+                        for phrase in lis:
+                            renpy.say(self.name,phrase)
+                        self.numDenials += 1
+                if (self.numDenials >= 4):
+                    for phrase in self.denialList[3]:
+                        renpy.say(self.name,phrase)
             renpy.jump("break_"+str(day))
         def run(self, speed = 32.0):
             moveLeftIn = MoveTransition(16.0/speed,enter = offscreenleft)
