@@ -4,6 +4,8 @@ default gasLab = ["hallRun", "escFail"]
 # Lists for the coin choice in hallwayexplore
 default hallChoices = ["Run away!"]
 default hallLabels = ["hallRun","escFail"]
+image coinOb = Transform("images/coin_obverse.png",zoom = 0.25)
+image coinRe = Transform("images/coin_reverse.png",zoom = 0.25)
 # Lists for the multichecker for the RREF identification problem in day2class
 default correctMatrices = [False, True, False, True, True]
 default selectedMatrices = [False, False, False, False, False]

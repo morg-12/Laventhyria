@@ -140,10 +140,10 @@ label hallway:
                                 jump hallRun
                         "A ten million Levant coin?":
                             "You turn it over in your hands. Even in this darkness, it seems to glow softly. You feel the imperial crest on the obverse and a detailed engraving of the capital city on the reverse."
-                            show image "/images/coin_obverse.png" at genpos
+                            show coinOb at genpos
                             with dis
                             "This is the highest denomination of currency in all of Laventhyria, rarely seen even within the treasuries of the loftiest nobles. Many die without even laying eyes upon one of these."
-                            show image "/images/coin_reverse.png" at genpos
+                            show coinRe  at genpos
                             with dis
                             p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}Ten million levants, huh...{/font}"
                             menu:

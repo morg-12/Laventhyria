@@ -16,6 +16,7 @@ label start:
     $ p = Character(pname)
     default playerf = Char("006","girl",pname,"Live2D/Playerf","Playerf",True,False,True,.6,2, customFallback = "playerf.png")
     default fb = Transform("playerf.png", zoom = 0.6)
+    default playerm = Char("007","boy",pname,"Live2D/Playerm","Playerm",True,False,True,.6,2)
     $ playerf.ima = fb
     # temporary means by which to add a custom placeholder until I can figure out how to do that.
     menu: 
