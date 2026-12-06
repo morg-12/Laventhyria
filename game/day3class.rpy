@@ -1,6 +1,7 @@
 label class_3:
     play music "Main_BGM.ogg"
     scene bg_classroom
+    with fade
     "{font=NotoSerifDisplay-VariableFont_wdth,wght.ttf}Quarter One{/font}"
     "{font=NotoSerifDisplay-VariableFont_wdth,wght.ttf}Day Three{/font}"
     $ player.show("idle",genpos,dis,True)

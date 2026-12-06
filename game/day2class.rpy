@@ -2,10 +2,6 @@ label class_2:
     play music "Main_BGM.ogg"
     scene bg_classroom
     with fade
-    $ al.denied = false
-    $ gw.denied = false
-    $ ho.denied = false
-    $ word = ""
     "{font=NotoSerifDisplay-VariableFont_wdth,wght.ttf}Quarter One{/font}"
     "{font=NotoSerifDisplay-VariableFont_wdth,wght.ttf}Day Two{/font}"
     $ player.show("idle",genpos,dis,True)

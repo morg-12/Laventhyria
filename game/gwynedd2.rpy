@@ -20,5 +20,18 @@ label gwyBreak2:
         play sound "Achievement.ogg"
         "You made a promise to Gwynedd!"
         "This will prevent you from taking certain actions, and if you break it, Gwynedd will know."
-        
-    jump bedroom
+        $ gw.oathBound = true
+        r2 "Thanks for that! I know it was pretty sudden and probably at least a bit annoying, but I really want to make sure that you keep yourself safe. Kys and all, you know?"
+        pause 1.0
+        r2 "Oh wait, is that not what that means?"
+        p "I... don't think so?"
+        r2 "Oh. Well, I guess we can ignore that and move on to the topic of our conversation for today!"
+    menu:
+        r2 "So, what do you want to talk about?"
+        "About that incident..." if gw.oathBound:
+            r2 "Yeah, I guess it does make sense to talk about what happened with that."
+            p "Yup."
+            p "It was pretty scary. Let's see..."
+            $ renpy.say(p,"I "+ pHallRoute[0]+".")
+        "Never mind.":
+            $ gw.refused()

@@ -24,6 +24,7 @@ label bedroom:
                 $ al.denied = false
                 $ ho.denied = false
                 $ gw.denied = false
+                $ word = ""
                 $ dmp.denied = false
                 jump expression ("class_" + str(day))
                 with fade
@@ -33,8 +34,9 @@ label bedroom:
             "Sleep":
                 $ day += 1
                 $ al.denied = false
-                $ ho.denied = false
                 $ gw.denied = false
+                $ ho.denied = false
+                $ word = ""
                 $ dmp.denied = false
                 jump expression ("class_" + str(day))
                 with fade

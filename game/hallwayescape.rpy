@@ -30,6 +30,8 @@ label duckWork:
                 "It bursts loudly, releasing an incapacitating airborne sedative towards your face. You don't have time to figure out what it is, as you are quickly incapacitated by it."
                 unk "Oh, was someone trying to run away from me? Well, I guess this has done the job of taking you out for me, so I'll just leave you here."
                 unk "Or should I just kill you outright?"
+                $ pHallRoute.append("exploded and something came out that caused me to just pass out.")
+                $ pHallWin = false
                 jump escFail
             else:
                 "As it turns out, inside the duck was a high explosive, which you just detonated with your detonator. Unfortunately for you, it was also quite close to your body."
@@ -73,6 +75,7 @@ label duckWork:
                         p "Morning, huh?"
                         pause 0.5
                         p "Oh, wait, I have class!"
+                        $ pHallWin = true
                         jump expression ("class_" + str(day))
                     elif (escRand > 1):
                         "As you run, a cloud of gas follows close behind."
@@ -90,6 +93,7 @@ label duckWork:
                         p "Looks like... you'd better pay up."
                         $ player.run()
                         "Your legs feel like they're about to fall off, but given the choice between your life and your legs, you'd choose the former."
+                        $ pHallWin = true
                         jump escSuccess
                     else:
                         "You hear a tremendous explosion behind you and a cloud of dust covers everything, making it difficult to breathe or see."
@@ -104,6 +108,7 @@ label duckWork:
                         "The entity lets out a paralyzing screech that immobilizes you."
                         unk "COME OUT, COME OUT, WHEREVER YOU ARE~"
                         p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I can move? I guess it's wearing off, but I can't even see the entity..."
+                        $ pHallRoute.append("exploded and made a cloud of dust.")
                         jump hallHide
                 "Press the button and watch what happens.":
                     "You push the big red button. Truly, the compulsion to press a big red button is worthy of study."
@@ -122,6 +127,7 @@ label duckWork:
                         "However, as you start making your way away, the gas fully dissipates, allowing for full visibility once again."
                         "Unfortunately for you, this means that you are perfectly visible on the ground."
                         unk "Why, you little..."
+                        $ pHallRoute.append("exploded into a cloud of gas.")
                         $ qw(qtWarned)
                         $ qtWarned = true
                         call screen quicktime(gasCho,1.0,gasLab)
@@ -181,6 +187,7 @@ label hallRun:
                     unk "It's quite adorable, but you're still absolutely loathsome. Now, how should I bring about your demise?"
                     unk "Poison would be too good for you, torture isn't painful enough..."
                     unk "It's funny, but I don't think any standard means of killing are good!"
+                    $ pHallRoute.append("tripped and fell")
                     jump escFail
                 "Focus on keeping yourself going":
                     unk "Wow, has the grand quipper lost their edge? I wouldn't have thought it possible, if it were not happening before my very eyes."
@@ -190,6 +197,7 @@ label hallRun:
                     "You see a light shining at the end of this hall. There's a few students milling about, but not that many."
                     $ player.run()
                     p "Yes."
+                    $ pHallWin = true
                     jump escSuccess
 
 label hallHide:

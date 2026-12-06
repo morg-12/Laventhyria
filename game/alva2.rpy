@@ -158,8 +158,7 @@ label alvaBreak2:
             p "That it is."
             play sound "Bell.ogg"
         "Never mind.":
-            $ al.refused()
-    jump bedroom    
+            $ al.refused()    
 label alvaRoof2:
     scene bg_rooftop
     $ al.show("idle",lefpos,dis,true)

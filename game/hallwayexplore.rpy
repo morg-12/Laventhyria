@@ -1,5 +1,8 @@
 label hallBreak:
     "You walk out into the hallway."
+    $ pHallWin = none
+    $ pHallRoute = []
+    $ escItem = ""
     scene bg_hallway
     with dis 
     play music "BG_Hallway.ogg"
@@ -55,6 +58,7 @@ label hallway:
             unk "What are your goals in this world? To rob us of our dignity? To steal our wealth, then retreat to another world?"
             unk "You are an intruder. You are unwelcome in this world. And if nobody else will realize, then it's up to me to make sure this world is safe from you."
             unk "But how should I? All the classical methods would be too kind for one as despicable as yourself."
+            $ pHallRoute.append("was drawn into the darkness, and when the entity appeared, I could do naught but quiver in fear")
             jump escFail
         "No":
             "You tear your eyes away from the alluring void before you and force yourself to turn back, one step at a time."
@@ -84,6 +88,7 @@ label hallway:
                     default checkedBag = false
                     default escItem = ""
                     default escRand = renpy.random.random()*3
+                    $ pHallRoute.append("found a backpack")
                     menu:
                         "Which item would you like to use to try and disguise your escape?"
                         "Smoke bomb (comes with a face mask)":
@@ -195,6 +200,7 @@ label hallway:
                             unk "What's a crowbar doing here? I swear, people need to learn how to clean up after them-"
                             "It spots you in the distance."
                             unk "GET BACK HERE!"
+                            $ escItem = "crowbar"
                             jump hallRun
                         "Cancel your escape and stay here.":
                             "You close the bag and stay where you are."
@@ -211,10 +217,14 @@ label hallway:
                             "The entity ponders for some time."
                             unk "Well, all of the traditional methods of execution are designed around making it easy for the executioner, not painful for the executed. In fact, many of them seek to make it less painful."
                             unk "Meanwhile, many a method of torture is nonlethal, and I doubt any would be painful enough for what I desire..."
+                            $ escItem = "stayed behind"
+                            $ pHallWin = false
                             jump escFail
                 "No":
                     unk "To allow such a repulsive thing to continue its existence in this realm would be contrary to my values and my duties."
                     unk "As such, you must die, despicable one!"
                     unk "But however shall I do it?"
                     unk "None of the usual methods would be sufficiently agonizing for one as abominable as yourself."
+                    $ pHallRoute.append("stayed around until the entity decided to kill me by leaving me in that hallway..")
+                    $ pHallWin = false
                     jump escFail
