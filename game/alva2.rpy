@@ -2,7 +2,6 @@ label alvaBreak2:
     $ al.show("idle",genpos,dis,true)
     if (al.denied):
         $ al.refuse()
-        jump break_1
     r1 "Hello once again, [pname]. It's nice to meet you."
     if (hallBanned):
         r1 "I'm glad to see you doing well, especially after the incident this morning."
@@ -15,7 +14,7 @@ label alvaBreak2:
         p "I swear."
         r1 "Do you swear, upon your line, your life, and with any and all divine entities that may or may not exist as your witness, that you shall restrain yourself from making any unnecessarily dangerous moves, and that if you feel it necessary, you will consult with all of us on the topic?"
         p "Yes, I do."
-        r1 "Then let it be known to all of the realms that you have sworn thus."
+        r1 "Then let it be known throughout all the realms that you have sworn thus."
         play sound "Achievement.ogg"
         "You swore an oath to Alva!"
         "This will prevent you from taking certain actions, and if you break it, Alva will know."
@@ -160,7 +159,6 @@ label alvaBreak2:
             play sound "Bell.ogg"
         "Never mind.":
             $ al.refused()
-    "This text is a placeholder. Please proceed to the bedroom."
     jump bedroom    
 label alvaRoof2:
     scene bg_rooftop
