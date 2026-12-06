@@ -217,7 +217,7 @@ label hallway:
                             "The entity ponders for some time."
                             unk "Well, all of the traditional methods of execution are designed around making it easy for the executioner, not painful for the executed. In fact, many of them seek to make it less painful."
                             unk "Meanwhile, many a method of torture is nonlethal, and I doubt any would be painful enough for what I desire..."
-                            $ escItem = "stayed behind"
+                            $ escItem = "stay behind"
                             $ pHallWin = false
                             jump escFail
                 "No":
@@ -225,6 +225,6 @@ label hallway:
                     unk "As such, you must die, despicable one!"
                     unk "But however shall I do it?"
                     unk "None of the usual methods would be sufficiently agonizing for one as abominable as yourself."
-                    $ pHallRoute.append("stayed around until the entity decided to kill me by leaving me in that hallway..")
+                    $ pHallRoute.append("stayed around until the entity decided to kill me by leaving me in that hallway")
                     $ pHallWin = false
                     jump escFail

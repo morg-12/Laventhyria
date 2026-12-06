@@ -30,7 +30,7 @@ label duckWork:
                 "It bursts loudly, releasing an incapacitating airborne sedative towards your face. You don't have time to figure out what it is, as you are quickly incapacitated by it."
                 unk "Oh, was someone trying to run away from me? Well, I guess this has done the job of taking you out for me, so I'll just leave you here."
                 unk "Or should I just kill you outright?"
-                $ pHallRoute.append("exploded and something came out that caused me to just pass out.")
+                $ pHallRoute.append("exploded in my hands and something came out that caused me to just pass out.")
                 $ pHallWin = false
                 jump escFail
             else:
@@ -57,6 +57,7 @@ label duckWork:
                 "Run.":
                     "You take off, running like your life depends on it. Maybe it does..."
                     # Maybe add a quicktime event here instead of the hallRun jump, once you figure out multiclick quicktimes?
+                    $ pHallRoute.append("threw it as a distraction and took off running.")
                     jump hallRun
                 "Press the button, then run.":
                     "You push it, then take off."
@@ -94,6 +95,7 @@ label duckWork:
                         $ player.run()
                         "Your legs feel like they're about to fall off, but given the choice between your life and your legs, you'd choose the former."
                         $ pHallWin = true
+                        $ pHallRoute.append("threw it and detonated it, then ran, followed by a large cloud of gas.")
                         jump escSuccess
                     else:
                         "You hear a tremendous explosion behind you and a cloud of dust covers everything, making it difficult to breathe or see."
@@ -108,7 +110,7 @@ label duckWork:
                         "The entity lets out a paralyzing screech that immobilizes you."
                         unk "COME OUT, COME OUT, WHEREVER YOU ARE~"
                         p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I can move? I guess it's wearing off, but I can't even see the entity..."
-                        $ pHallRoute.append("exploded and made a cloud of dust.")
+                        $ pHallRoute.append("threw it and detonated it, causing it  to explode and make a cloud of dust, which I used as cover to make a break for it.")
                         jump hallHide
                 "Press the button and watch what happens.":
                     "You push the big red button. Truly, the compulsion to press a big red button is worthy of study."
@@ -127,7 +129,7 @@ label duckWork:
                         "However, as you start making your way away, the gas fully dissipates, allowing for full visibility once again."
                         "Unfortunately for you, this means that you are perfectly visible on the ground."
                         unk "Why, you little..."
-                        $ pHallRoute.append("exploded into a cloud of gas.")
+                        $ pHallRoute.append("threw and detonated it, causing it to explode into a cloud of gas, which I used as cover to try and make my escape.")
                         $ qw(qtWarned)
                         $ qtWarned = true
                         call screen quicktime(gasCho,1.0,gasLab)
@@ -224,11 +226,15 @@ label hallHide:
             $ player.run()
             p "How much longer?!"
             "Eventually, a miracle occurs. Or at least, it feels that way to you."
+            $ pHallRoute.append("ran away from the entity into the hallway")
+            $ pHallWin = true
             jump escSuccess
         "Surrender yourself to the entity.":
             "You throw up your hands in surrender."
             p "I give up! I'm sorry for trying to get away."
             unk "Sorries won't cut it, you deceitful little wretch."
+            $ pHallRoute.append("surrendered myself to the entity")
+            $ pHallWin = false
             jump escFail
 label escFail:
     unk "No, I'll have to punish you some other way..."

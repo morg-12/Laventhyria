@@ -33,5 +33,13 @@ label gwyBreak2:
             p "Yup."
             p "It was pretty scary. Let's see..."
             $ renpy.say(p,"I "+ pHallRoute[0]+".")
+            if (len(pHallRoute)==1 and escItem != ""):
+                $ renpy.say(p,"However, I decided to [escItem].")
+            elif (len(pHallRoute) > 1):
+                $ renpy.say(p,"I took out a [escItem] from the bag.")
+                if (escItem == "rubber duck" and pHallRoute[1].find("in my hand")!= -1):
+                    p "When I pushed the detonator, it [pHallRoute[1]]"
+                elif (escItem == "rubber duck"):
+                    p ""
         "Never mind.":
             $ gw.refused()
