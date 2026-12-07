@@ -29,7 +29,39 @@ label gwyBreak2:
         r2 "Oh. Well, I guess we can ignore that and move on to the topic of our conversation for today!"
     menu:
         r2 "So, what do you want to talk about? If you want to go somewhere, that's fine too!"
-        
+        "What do you like to do?":
+            r2 "Ah, like in my spare time?"
+            p "Yup! I thought it would be nice to get to know you better, seeing as we'll be in the same class for this entire school year."
+            r2 "I appreciate that! It's nice to know hat you do want to get to know me better."
+            r2 "Let's see here..."
+            r2 "I enjoy reading a lot. Mostly fiction, but it is fun to learn about things by reading too."
+            p "Oh, that's nice! What genres do you particularly like?"
+            r2 "Hmm... I think I like reading fantasy and historical fiction. I really like reading romance novels too, although it can be difficult to find good ones sometimes."
+            r2 "I guess my favorite implementations of romance usually occur when there's really interesting worldbuilding or characters to go along with it."
+
+            r2 "For example, if there's an interesting magic system or bureaucracy in a kingdom or something, I'm probably going to get hooked."
+            r2 "I also really like when the romance is really cute and stuff. I'm not entirely sure on my criteria for what counts as cute, though. I guess it's fun to see them gradually fall, rather than it being really fast and stuff."
+            r2 "It can get annoying when they take forever to actually get together, though."
+            r2 "Oh! I remembered that there's this nice book I found recently. I think it's about a romance that forms between the heir to the Levant merchant family and the Skorgmiloquis heir during the revolution five hundred years ago!"
+            p "Wait, really? That sounds pretty interesting!"
+            r2 "Yeah! The really cool part for me is how the Levant heir, Ate Levant, struggles between her job that she was gven by her father, that being to ensnare the crown princess, Menodora, and her growing feelings for her."
+            r2 "Of course, there's no records of there being a member of the House of Levant named Ate, but I do find it pretty cool how the author even added in an explanation for that in the ending parts."
+            p "Oh, how so?"
+            r2 "Well... Oh, it's a bit of a long story, but I'll try and go through it quickly. It's Menodora's birthday, and she's really deeply in love with Ate. Ate also likes her quite a bit, although she doesn't yet know how much."
+            r2 "Ate gifts Menodora some throwing knives, since Ate's been trying to help Menodora discover her talents to help with her insecurities and together, they found out that she's a pretty precise thrower."
+            r2 "Then Philocrates Levant, Ate's father and the father of the first king of Laventhyria after the state of emergency (which is actually supported by historical records) and his forces show up and capture Menodora. He gloats about how she fell right into his trap and Ate was only pretending to love her."
+            r2 "So Menodora's heartbroken, and after Ate talks with her father, acting like the obedient agent of her faher's will she usually is, she feels really guilty about how much she hurt Menodora. Her father's ultimate goal in capturing Menodora was to use her to get to the Queen, and that's what happens. He now has the Queen under his control."
+            r2 "So it's a pretty bad situation. Menodora's heeartbroken and in the prisons, and she's blaming herself for all the stuff that's happening to her mom and sister. Then Ate, who's been crying, comes in and confesses everything to Menodora, reminding her that she's an incredible person. Menodora breaks out of jail using the iron necklace Ate gave her and sneaks in through her window."
+            r2 "From there, the two make a plan to save Menodora's mom and sister. They get them out, but they're being chased by the guards. The queen sacrifices herself so they can get away, but they're surrounded. Menodora throws a knife into Philocrates's eye, and they escape. As they're doing so, Philocrates curses Ate's name and tells his people to erase every trace of her."
+            menu:
+                p "Wow."
+                "That was a pretty interesting story!":
+                    r2 "I do like it quite a bit. It has some pretty interesting action scenes, and I really like how Ate teases Menodora throughout their interactions. It's such a fun sort of relationship, at least in stories."
+                "I do believe that that was the most inane and tiresome drivel I have heard in my life.":
+                    r2 "I suppose it's not for everyone. What I like is probably different from what you do. I do know that I have a tendency to focus a bit too much on my own enjoyment of something and not enough on its actual quality, so you're probably right on it being garbage."
+                    
+
+            
         "About that incident..." if gw.oathBound:
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup."
@@ -68,7 +100,7 @@ label gwyBreak2:
             play sound "Bell.ogg"
             r2 "I guess we'll be talking tomorrow, then! See you!"
             p "Bye!"
-            $ gw.aff += 0.1
+            $ gw.aff += 0.05
             jump bedroom
         "Never mind.":
             $ gw.refused()
