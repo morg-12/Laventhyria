@@ -37,66 +37,51 @@ label gwyBreak2:
             r2 "I enjoy reading a lot. Mostly fiction, but it is fun to learn about things by reading too."
             p "Oh, that's nice! What genres do you particularly like?"
             r2 "Hmm... I think I like reading fantasy and historical fiction. I really like reading romance novels too, although it can be difficult to find good ones sometimes."
-            r2 "I guess my favorite implementations of romance usually occur when there's really interesting worldbuilding or characters to go along with it."
-
+            r2 "I guess my favorite implementations of romance usually occur when there's really interesting worldbuilding or characters to go along with it."        
             r2 "For example, if there's an interesting magic system or bureaucracy in a kingdom or something, I'm probably going to get hooked."
             r2 "I also really like when the romance is really cute and stuff. I'm not entirely sure on my criteria for what counts as cute, though. I guess it's fun to see them gradually fall, rather than it being really fast and stuff."
             r2 "It can get annoying when they take forever to actually get together, though."
             r2 "Oh! I remembered that there's this nice book I found recently. I think it's about a romance that forms between the heir to the Levant merchant family and the Skorgmiloquis heir during the revolution five hundred years ago!"
             p "Wait, really? That sounds pretty interesting!"
-            r2 "Yeah! The really cool part for me is how the Levant heir, Ate Levant, struggles between her job that she was gven by her father, that being to ensnare the crown princess, Menodora, and her growing feelings for her."
-            r2 "Of course, there's no records of there being a member of the House of Levant named Ate, but I do find it pretty cool how the author even added in an explanation for that in the ending parts."
-            p "Oh, how so?"
-            r2 "Well... Oh, it's a bit of a long story, but I'll try and go through it quickly. It's Menodora's birthday, and she's really deeply in love with Ate. Ate also likes her quite a bit, although she doesn't yet know how much."
-            r2 "Ate gifts Menodora some throwing knives, since Ate's been trying to help Menodora discover her talents to help with her insecurities and together, they found out that she's a pretty precise thrower."
-            r2 "Then Philocrates Levant, Ate's father and the father of the first king of Laventhyria after the state of emergency (which is actually supported by historical records) and his forces show up and capture Menodora. He gloats about how she fell right into his trap and Ate was only pretending to love her."
-            r2 "So Menodora's heartbroken, and after Ate talks with her father, acting like the obedient agent of her faher's will she usually is, she feels really guilty about how much she hurt Menodora. Her father's ultimate goal in capturing Menodora was to use her to get to the Queen, and that's what happens. He now has the Queen under his control."
-            r2 "So it's a pretty bad situation. Menodora's heeartbroken and in the prisons, and she's blaming herself for all the stuff that's happening to her mom and sister. Then Ate, who's been crying, comes in and confesses everything to Menodora, reminding her that she's an incredible person. Menodora breaks out of jail using the iron necklace Ate gave her and sneaks in through her window."
-            r2 "From there, the two make a plan to save Menodora's mom and sister. They get them out, but they're being chased by the guards. The queen sacrifices herself so they can get away, but they're surrounded. Menodora throws a knife into Philocrates's eye, and they escape. As they're doing so, Philocrates curses Ate's name and tells his people to erase every trace of her."
+            r2 "Yeah! The really cool part for me is how the Levant heir, Ate Levant, struggles between her mission that she was gven by her father, that being to ensnare the crown princess, Menodora, and her growing feelings for her."
             menu:
-                p "Wow."
-                "That was a pretty interesting story!":
-                    r2 "I do like it quite a bit. It has some pretty interesting action scenes, and I really like how Ate teases Menodora throughout their interactions. It's such a fun sort of relationship, at least in stories."
-                "I do believe that that was some of the most inane and tiresome drivel I have heard in my life.":
-                    r2 "I suppose it's not for everyone. What I like is probably different from what you do. I do know that I have a tendency to focus a bit too much on my own enjoyment of something and not enough on its actual quality, so you're probably right on it being garbage."
-                    r2 "It is nice when someone likes something that you do and you can talk about it, but I suppose speaking from opposing viewpoints can be entertaining as well."
-                "I do have some questions about it...":
-                    r2 "That makes sense. After all, I was trying not to take up too much of your time talking about it, so I skipped over a lot."
+                "Would you like to use the Taskbringer?"
+                "Yes":
+                    $ renpy.say(r2,gw.taskHandler())
+                    r2 "I thought you wanted to hear about my interests, though..."
+                    $ gw.aff -= 0.2
+                    r2 "Well, it's an interesting book."
+                "No":
+                    r2 "Of course, there's no records of there being a member of the House of Levant named Ate, so that part's almost certainly made up, but I do find it pretty cool how the author even added in an explanation for that in the ending parts."
+                    p "Oh, how so?"
+                    r2 "Well... Oh, it's a bit of a long story, but I'll try and go through it quickly. It's Menodora's birthday, and she's really deeply in love with Ate. Ate also likes her quite a bit, although she doesn't yet know how much."
+                    r2 "Ate gifts Menodora some throwing knives, since Ate's been trying to help Menodora discover her talents to help with her insecurities and together, they found out that she's a pretty precise thrower."
+                    r2 "Then Philocrates Levant, Ate's father and the father of the first king of Laventhyria after the state of emergency (which is actually supported by historical records) and his forces show up and capture Menodora. He gloats about how she fell right into his trap and Ate was only pretending to love her."
+                    r2 "So Menodora's heartbroken, and after Ate talks with her father, acting like the obedient agent of her faher's will she usually is, she feels really guilty about how much she hurt Menodora. Her father's ultimate goal in capturing Menodora was to use her to get to the Queen, and that's what happens. He now has the Queen under his control."
+                    r2 "So it's a pretty bad situation. Menodora's heeartbroken and in the prisons, and she's blaming herself for all the stuff that's happening to her mom and sister. Then Ate, who's been crying, comes in and confesses everything to Menodora, reminding her that she's an incredible person. Menodora breaks out of jail using the iron necklace Ate gave her and sneaks in through her window."
+                    r2 "From there, the two make a plan to save Menodora's mom and sister. They get them out, but they're being chased by the guards. The queen sacrifices herself so they can get away, but they're surrounded. Menodora throws a knife into Philocrates's eye, and they escape. As they're doing so, Philocrates curses Ate's name and tells his people to erase every trace of her."
                     menu:
-                        r2 "What did you have a question about?"
-                        "Where and when did Menodora get that necklace?":
-                            r2 "The necklace was a gift from Ate. Ate was up all night forging it from iron. It can be unfastened to make an iron chain (which Menodora does during the chase to make a flail that Ate swings around to keep the guards away), and the heart is engraved with the phrase 'I am worthy'. It's the first time Ate's done something outside of her orders."
-                            r2 "It was a bit earlier into their relationship. Menodora bought Ate strings for her viola on that day."
-                            r2 "I thought it was a really cute moment, since this was the first time they got something for each other, as well as probably the first indicator of Ate's feelings. Oh, and Ate worked so hard on it that she ends up collapsing from exhaustion and Menodora lets Ate rest in her lap. That moment felt suuuuuuper cute to me!"
-                        "How {b}did{/b} Menodora climb up to Ate's room, anyway?":
-                            r2 "Well, right at the start, when Menodora runs away from home and into the capital, she creates a dummy of herself out of pillows to make her mom and the servants thing she's still around, even when she's long gone."
-                        "What did Philocrates want with the Queen?":
-                            r2 "Well, to put it simply, he wanted her power."
-                            p "Huh?"
-                            r2 "It's probably going to need more explanation than that, to be honest. So, Philocrates means 'lover of power' or something along those lines. Basically, he loves power and always wants more. He's already a super wealthy merchant with near-total dominance over the nation's trade, but it's not enough."
-                            r2 "Discontent's pretty high in the nation, what with all the wars they've got going on and the taxation rates. Philocrates sees his chance at that throne and decides to start assisting the existing revolutionary movements, quickly becoming a power player. To him, the revolution's just a tool to get him higher."
-                            r2 "That's why he wants Menodora. Queen Eugenia is known to be willing to do anything for her family, and he wants to exploit that. If he can capture the queen, he can get her to hand over power to the new revolutionary governemnt, and with his influence there, it's effectively a government under him."
-                            r2 "Besides, it's also about appearances. If you're the guy who captured the queen and her daughters, it gives your future rule a nice bit of legitimacy compared to just being some random rich guy."
-                            r2 "Basically, it would give him quite a bit of political power to match his economic power, and he's all about that power."
-                            p "I see, I see."
-                            r2 "Yup! That's also probably part of why he raised his daughter to be unquestioningly obedient and his guards to be so loyal. When he gives them orders, they'll follow them to the letter. That, to him, is power over them. He's probably raised his son and his younger daughter similarly, although we don't get much information on them besides that the son is younger than Ate, older than his other sister, and becomes the new head of the family after Philocrates dies.
-                        "Why was Ate even going along with this plan in the first place, and why didn't she stop earlier?":
-                            r2 "Oh, yeah, I forgot to mention Ate's childhood. Basically, she was raised by her father to be unquestioningly obedient to him and him alone. In fact, he did something similar with all of his guards. He was really big on absolute loyalty and obedience."
-                            r2 "He also had her educated in various arts and deceptions so that she could be, in essence, the ultimate agent for her father. Unquestioningly obedient and loyal, with incredible skills."
-                            r2 "So at first, she didn't even bother questioning his orders. They were just what she must do. Charm and capture the Crown Princess."
-                            r2 "Even as she started to fall for Menodora, she didn't really notice it. After all, her only experience with love was making people fall for her, so she didn't know anything when the roles were reversed. She did eventually figure out that it was love, but her duties still overrode that for a lot of their time together."
-                            r2 "She only really realized that betraying her father and his orders was even an option on the same day that she broke Menodora's heart. They were talking, and Ate asked Menodora what she would do if she had to choose between her love and her duties. Menodora quickly responded that she would choose her love."
-                            r2 "So Ate really only realized around that moment that she could do that, and by that point, she had already finished planning Menodora's capture with her father."
-                        "Why didn't they notice that Menodora had knives?":
-                            p "I mean, surely that's got to be a pretty big issue in security, right?"
-                            r2 "That's true. The reason's probably that the gift Ate gave Menodora for her birthday was throwing knives and sheaths. Those sheaths were on her legs, which meant that they were under Menodora's dress when she got captured. It would be highly improper to search anyone's legs in such a manner, and Philocrates Levant was a very proper man."
-                            r2 "Or at least, that's the explanation the book gives. The way I'm imagining the sheaths, they probably looked like those things used to pull up stockings, which probably made the guards even less willing to try it."
-                            p "By those things, do you mean garters?"
-                            r2 "Ah, that's the word! Yeah, I mean those. It would be very inappropriate to inspect anyone's garters, so I'm guessing the guards didn't want to risk the trouble they'd get in."
-                        "Why did the guards go check on Philocrates instead of, you know, hunting down the targets he told them to hunt down?":
-                            r2 "That's related to how he got them to be so loyal and all. Basically, he took them in off the streets or from dire financial straits and raised them so that they felt like they owed him a lifelong debt and the only way to repay him was to serve him unquestioningly."
-                            r2 "As such, they prioritize him above everything else, and his health above any orders he has given. This isn't usually an issue, and in fact helps avoid any mutinies or the like, but in this case, it's to his detriment."
-                            r2 "Basically, his guards value him above everything else, so when he's hurt, his orders are the last thing on their minds."
+                        p "Wow."
+                        "That was a pretty interesting story!":
+                            r2 "I do like it quite a bit. It has some pretty interesting action scenes, and I really like how Ate teases Menodora throughout their interactions. It's such a fun sort of relationship, at least in stories."
+                            r2 "Of course, it's not perfect. There's quite a bit of stuff that needs a bit of extrapolation to explain, and I feel like the Levant guards are WAY too incompetent for the personal guard of an incredibly wealthy merchant house."
+                            r2 "Overall, though, I do like it quite a bit. It probably does dramaticize the inner workings of the revolution a lot, though. I mean, how is it that Philocrates is so powerful in the revolution that he literally tells them when it's time to start the revolt, but after it ends, he can't even get the Assembly to name the country after his house?"
+                            r2 "I guess one thing I do like quite a bit is how, if you think about it, both Menodora and Ate are on their own journeys to find themselves, and each helps the other along on that journey. It's a really nice portrayal of a relationship, in my opinion."
+                            r2 "{size = 18}I think that's the kind of relationship I'd like to have...{/size}"
+                            $ gw.aff += 0.1
+                        "I do believe that that was some of the most inane and tiresome drivel I have heard in my life.":
+                            r2 "I suppose it's not for everyone. What I like is probably different from what you do. I do know that I have a tendency to focus a bit too much on my own enjoyment of something and not enough on its actual quality, so you're probably right on it being garbage."
+                            r2 "It is nice when someone likes something that you do and you can talk about it, but I suppose speaking from opposing viewpoints can be entertaining as well."
+                            r2 "It does hurt a bit when someone so ruthlessly criticizes something I like, but I should probably try and improve my view of it. After all, you're just stating your views on the thing. It's not like you're trying to hurt me {b}or{/b} the story with your criticism, and that's really something I need to realize, both with things like this and with criticism of my work."
+                            r2 "Thanks for helping me realize that a bit more."
+                            $ gw.aff += 0.05
+                            # r2 "Oh, right! I guess I would like to ask something, if you're willing to answer."
+                            # $ renpy.input("What parts of the story did you find unappealing?")
+                            # Possible feedback question about the story, probably better implemented through something out of game.
+                        "I do have some questions about it...":
+                            r2 "That makes sense. After all, I was trying not to take up too much of your time talking about it, so I skipped over a lot."
+                            jump storyquestions
+            jump storyend
         "About that incident..." if gw.oathBound:
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."
@@ -115,7 +100,7 @@ label gwyBreak2:
             r2 "It certainly sounds like it was a harrowing experience. Was there anything you found particularly notable about the experience?"
             p "Well, it kept talking about how I was some kind of traitor or something. Some kind of deceiver who came from another realm to despoil this one, or something along those lines, and how something as despicable as myself needed to die."
             r2 "Well, that's certainly bizarre. Why would it think that? You're just an ordinary noble here. Or, well, as ordinary as a noble can be."
-            p "I'm not too sure myself. Maybe it's possible that it thinks my soul looks foreign or something like that?"
+            p "I'm not too sure myself. Maybe it thinks that my soul looks foreign or something like that?"
             r2 "What does a foreign soul even look like?"
             p "You know about as well as I do, but it's the only theory I can sort of think of as being plausible..."
             r2 "It's all a very weird situation, that's for sure."
@@ -139,3 +124,56 @@ label gwyBreak2:
             jump bedroom
         "Never mind.":
             $ gw.refused()
+label storyend:
+    r2 "Thanks a lot for listening to me ramble on about a book I love. Regardless of whether or not you think it sounds like a good read, I hope you enjoyed talking with me!"
+    play sound "Bell.ogg"
+    r2 "Oh, that's the bell! Thanks once again for talking, and I'll see you tomorrow!"
+    p "Bye!"
+    jump bedroom
+label storyquestions:
+    menu:
+        r2 "What did you have a question about?"
+        "Where and when did Menodora get that necklace?":
+            r2 "The necklace was a gift from Ate. Ate was up all night forging it from iron. It can be unfastened to make an iron chain (which Menodora does during the chase to make a flail that Ate swings around to keep the guards away), and the heart is engraved with the phrase 'I am worthy'. It's the first time Ate's done something outside of her orders."
+            r2 "It was a bit earlier into their relationship. Menodora bought Ate strings for her viola on that day."
+            r2 "I thought it was a really cute moment, since this was the first time they got something for each other, as well as probably the first indicator of Ate's feelings. Oh, and Ate worked so hard on it that she ends up collapsing from exhaustion and Menodora lets Ate rest in her lap. That moment felt suuuuuuper cute to me!"
+        "How {b}did{/b} Menodora climb up to Ate's room, anyway?":
+            r2 "Well, right at the start, when Menodora runs away from home and into the capital, she creates a dummy of herself out of pillows to make her mom and the servants think she's still around, even when she's long gone. She also makes a rope using some materials she found and uses it to climb out of the window, then puts it in her bag."
+            r2 "When she's captured, the guards do search her bag, but they leave the rope in there. After all, a rope's not much good for escaping from a jail cell, and Philocrates has already gotten what he wants from her, so he doesn't really care about what happens to her now."
+            r2 "As for the necklace, it looks like a simple necklace, so they are none the wiser. She bashes the rusted lock with the heart on the necklace, which is made out of solid iron. The lock opens, and she sneaks out."
+            r2 "She has that rope and the heart on the necklace, which is a pretty strong thing. She puts them together and tosses the end the necklace is tied to at Ate's window, where it shatters the window and the heart catches on the wall of the room, allowing her to climb up the rope into the room."
+            r2 "Menodora was wearing some shoes with thick soles, so she was able to walk over the shattered glass without much issue."
+        "What did Philocrates want with the Queen?":
+            r2 "Well, to put it simply, he wanted her power."
+            p "Huh?"
+            r2 "It's probably going to need more explanation than that, to be honest. So, Philocrates means 'lover of power' or something along those lines. Basically, he loves power and always wants more. He's already a super wealthy merchant with near-total dominance over the nation's trade, but it's not enough."
+            r2 "Discontent's pretty high in the nation, what with all the wars they've got going on and the taxation rates. Philocrates sees his chance at that throne and decides to start assisting the existing revolutionary movements, quickly becoming a power player. To him, the revolution's just a tool to get him higher."
+            r2 "That's why he wants Menodora. Queen Eugenia is known to be willing to do anything for her family, and he wants to exploit that. If he can capture the queen, he can get her to hand over power to the new revolutionary governemnt, and with his influence there, it's effectively a government under him."
+            r2 "Besides, it's also about appearances. If you're the guy who captured the queen and her daughters, it gives your future rule a nice bit of legitimacy compared to just being some random rich guy."
+            r2 "Basically, it would give him quite a bit of political power to match his economic power, and he's all about that power."
+            p "I see, I see."
+            r2 "Yup! That's also probably part of why he raised his daughter to be unquestioningly obedient and his guards to be so loyal. When he gives them orders, they'll follow them to the letter. That, to him, is power over them. He's probably raised his son and his younger daughter similarly, although we don't get much information on them besides that the son is younger than Ate, older than his other sister, and becomes the new head of the family after Philocrates dies."
+        "Why was Ate even going along with this plan in the first place, and why didn't she stop earlier?":
+            r2 "Oh, yeah, I forgot to mention Ate's childhood. Basically, she was raised by her father to be unquestioningly obedient to him and him alone. In fact, he did something similar with all of his guards. He was really big on absolute loyalty and obedience."
+            r2 "He also had her educated in various arts and deceptions so that she could be, in essence, the ultimate agent for her father. Unquestioningly obedient and loyal, with incredible skills."
+            r2 "So at first, she didn't even bother questioning his orders. They were just what she must do. Charm and capture the Crown Princess."
+            r2 "Even as she started to fall for Menodora, she didn't really notice it. After all, her only experience with love was making people fall for her, so she didn't know anything when the roles were reversed. She did eventually figure out that it was love, but her duties still overrode that for a lot of their time together."
+            r2 "She only really realized that betraying her father and his orders was even an option on the same day that she broke Menodora's heart. They were talking, and Ate asked Menodora what she would do if she had to choose between her love and her duties. Menodora quickly responded that she would choose her love."
+            r2 "So Ate really only realized around that moment that she could do that, and by that point, she had already finished planning Menodora's capture with her father."
+        "Why didn't they notice that Menodora had knives?":
+            p "I mean, surely that's got to be a pretty big issue in security, right?"
+            r2 "That's true. The reason's probably that the gift Ate gave Menodora for her birthday was throwing knives and sheaths. Those sheaths were on her legs, which meant that they were under Menodora's dress when she got captured. It would be highly improper to search anyone's legs in such a manner, and Philocrates Levant was a very proper man."
+            r2 "Or at least, that's the explanation the book gives. The way I'm imagining the sheaths, they probably looked like those things used to pull up stockings, which probably made the guards even less willing to try it."
+            p "By those things, do you mean garters?"
+            r2 "Ah, that's the word! Yeah, I mean those. It would be very inappropriate to inspect anyone's garters, so I'm guessing the guards didn't want to risk the trouble they'd get in."
+        "Why did the guards go check on Philocrates instead of, you know, hunting down the targets he told them to hunt down?":
+            r2 "That's related to how he got them to be so loyal and all. Basically, he took them in off the streets or from dire financial straits and raised them so that they felt like they owed him a lifelong debt and the only way to repay him was to serve him unquestioningly."
+            r2 "As such, they prioritize him above everything else, and his health above any orders he has given. This isn't usually an issue, and in fact helps avoid any mutinies or the like, but in this case, it's to his detriment."
+            r2 "Basically, his guards value him above everything else, so when he's hurt, his orders are the last thing on their minds."
+    menu: 
+        r2 "Any other questions?"
+        "Yes":
+            jump storyquestions
+        "No":
+            $ gw.aff += 0.15
+            jump storyend

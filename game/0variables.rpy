@@ -52,3 +52,5 @@ default weekend = false
 default ogDay = day
 default pHallRoute = []
 default pHallWin = true
+# default criticismAreas = []
+# default criticisms = []
