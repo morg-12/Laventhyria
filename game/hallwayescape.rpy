@@ -11,7 +11,7 @@ label duckWork:
                 with fad
                 "When your eyes open, the entity has vanished and the darkness has retreated."
                 p "What in the-"
-                unk "Divine Light, packed inside a duck with a detonating mechanism to release it. Kills ghosts, specters, poltergeists, and the like in an instant. Quite the ingenious invention, wouldn't you say?"
+                unk "Divine Light, packed inside a duck with a detonating mechanism to release it. Kills ghosts, specters, poltergeists, and the like in an instant. You won't see hide nor hair of them for a bit. Not that they have either, but... Oh, you know what I mean! Quite the ingenious invention, wouldn't you say?"
                 p "Another mysterious voice?"
                 $ gb.show("",genpos,dis,True)
                 g "No, quite the opposite, my child."
@@ -31,7 +31,6 @@ label duckWork:
                 unk "Oh, was someone trying to run away from me? Well, I guess this has done the job of taking you out for me, so I'll just leave you here."
                 unk "Or should I just kill you outright?"
                 $ pHallRoute.append("exploded in my hands and something came out that caused me to just pass out.")
-                $ pHallWin = false
                 jump escFail
             else:
                 "As it turns out, inside the duck was a high explosive, which you just detonated with your detonator. Unfortunately for you, it was also quite close to your body."
@@ -45,8 +44,8 @@ label duckWork:
                 call screen death(duckNames,duckLabs,duckMes)
         "No":
             "Though it is difficult, you prevent yourself from pushing the big red button."
-            p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I'm probably meant to use it as a distraction, right?{/font}"
-            p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}Like so?{/font}"
+            p "{i}I'm probably meant to use it as a distraction, right?{/i}"
+            p "{i}Like so?{/i}"
             "You toss the duck out towards the entity. When it lands, it makes a loud squeaking sound."
             play sound "Duck.ogg"
             unk "Huh?"
@@ -80,7 +79,7 @@ label duckWork:
                         jump expression ("class_" + str(day))
                     elif (escRand > 1):
                         "As you run, a cloud of gas follows close behind."
-                        p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I don't know what it is, so I should probably close my mouth and nose...{/font}"
+                        p "{i}I don't know what it is, so I should probably close my mouth and nose...{/i}"
                         $ player.run()
                         "Thankfully, the cloud fades away as your lungs are beginning to burn."
                         unk "YOU CAN'T RUN FOREVER, LITTLE WRETCH!"
@@ -109,8 +108,8 @@ label duckWork:
                         pause 10
                         "The entity lets out a paralyzing screech that immobilizes you."
                         unk "COME OUT, COME OUT, WHEREVER YOU ARE~"
-                        p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I can move? I guess it's wearing off, but I can't even see the entity..."
-                        $ pHallRoute.append("threw it and detonated it, causing it  to explode and make a cloud of dust, which I used as cover to make a break for it.")
+                        p "{i}I can move? I guess it's wearing off, but I can't even see the entity..."
+                        $ pHallRoute.append("threw it and detonated it, causing it to explode and make a cloud of dust, which I used as cover to make a break for it.")
                         jump hallHide
                 "Press the button and watch what happens.":
                     "You push the big red button. Truly, the compulsion to press a big red button is worthy of study."
@@ -135,8 +134,8 @@ label duckWork:
                         call screen quicktime(gasCho,1.0,gasLab)
                     else:
                         "The duck explodes. The explosion blows the entity backward into a wall, stunning them, and creates a cloud of dust."
-                        p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}Well, this could be useful. After all, if I can't see through this fog, I don't think it can.{/font}"
-                        p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I was skeptical of the duck before, but it could just save my life here.{/font}"
+                        p "{i}Well, this could be useful. After all, if I can't see through this fog, I don't think it can.{/i}"
+                        p "{i}I was skeptical of the duck before, but it could just save my life here.{/i}"
                         p "Well, I should be going."
                         "You take off running. It's hard to see through the dust, but that makes it a good cover for your escape."
                         "Its effect on your breathing isn't as nice, but you don't have much room to lodge complaints, given that it, and by extension, the duck, is saving your life."
@@ -169,6 +168,8 @@ label hallRun:
             "You feel an urge to respond, but keep yourself quiet, knowing that using any unnecessary energy could cause your demise."
             $ player.run()
             "Eventually, you see a light in the void. Focusing on it, you push yourself to the limit."
+            $ pHallWin = true
+            $ pHallRoute.append("pushed myself to the limit and managed to escape")
             jump escSuccess
         "Keep going at a steady pace and conserve what little energy you can.":
             "You slow down a bit to allow yourself to maintain a steady pace while still avoiding using all that you have in reserve."
@@ -189,7 +190,7 @@ label hallRun:
                     unk "It's quite adorable, but you're still absolutely loathsome. Now, how should I bring about your demise?"
                     unk "Poison would be too good for you, torture isn't painful enough..."
                     unk "It's funny, but I don't think any standard means of killing are good!"
-                    $ pHallRoute.append("tripped and fell")
+                    $ pHallRoute.append("tripped and fell right as I was about to escape")
                     jump escFail
                 "Focus on keeping yourself going":
                     unk "Wow, has the grand quipper lost their edge? I wouldn't have thought it possible, if it were not happening before my very eyes."
@@ -200,16 +201,17 @@ label hallRun:
                     $ player.run()
                     p "Yes."
                     $ pHallWin = true
+                    $ pHallRoute.append("kept running at a steady pace, then went for one last burst and made it out")
                     jump escSuccess
 
 label hallHide:
     menu:
-        p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}What should I do now?{/font}"
+        p "{i}What should I do now?{/i}"
         "Check your backpack for more tools to use." if not checkedBag:
             "You look inside, but all the old tools are gone."
             "It seems that they were a boon only for that encounter."
             $ checkedBag = true
-            p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}Well, looks like that option's off the table...{/font}"
+            p "{i}Well, looks like that option's off the table...{/i}"
             jump hallHide
         "Make a break for it.":
             "You start running as fast as you can."
@@ -234,9 +236,9 @@ label hallHide:
             p "I give up! I'm sorry for trying to get away."
             unk "Sorries won't cut it, you deceitful little wretch."
             $ pHallRoute.append("surrendered myself to the entity")
-            $ pHallWin = false
             jump escFail
 label escFail:
+    $ pHallWin = false
     unk "No, I'll have to punish you some other way..."
     unk "I know! I'll just leave you out in this hallway. It's so far off into the unknown that nobody'll find you, and you'll rot here."
     unk "You will die alone, and they'll all be none the wiser!"
@@ -254,7 +256,6 @@ label escFail:
         $ dayDiff = (math.ceil(day/5.0))*5-day
         $ day = (math.ceil(day/5.0))*5
     $ noEep += dayDiff
-    
     scene bg_hallway
     with fad
     $ dmp.show("idle",genpos,dis,True)
@@ -273,7 +274,6 @@ label escFail:
     p "But then I kept walking, and I felt this pull bringing me deeper and deeper..."
     p "Before I knew it, I was surrounded by darkness, and that's when this weird entity appeared."
     p "It was going on and on about me being a traitor and lying to everyone, but I don't really get what it was talking about..."
-    p "{font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf}I think I do, but I probably shouldn't tell her... I don't know how she'd react...{/font}"
     dpc "That sounds very weird... I've certainly never heard of some kind of ghost that goes around the halls to accuse them of being evil liars or whatever."
     dpc "Maaaaaybe you should stay out of the hallways in the future, though. Just in case."
     p "Oh, yeah, and when it caught me, it said something about how it would leave me out in the hallway deep inside where nobody goes, so that I can rot like I deserve to..."
