@@ -189,14 +189,14 @@ init python:
         def run(self, speed = 32.0):
             moveLeftIn = MoveTransition(16.0/speed,enter = offscreenleft)
             moveRightIn = MoveTransition(16.0/speed, enter = offscreenright)
-            moveLeftOut = MoveTransition(16.0/speed, leave = offscreenright)
+            moveLeftOut = MoveTransition(16.0/speed, leave = offscreenleft)
             moveRightOut = MoveTransition(16.0/speed, leave = offscreenright)
             if (self.numRuns%2==0):
-                self.show("scared",lefpos,moveLeftIn,true)
+                self.show("scared",genpos,moveLeftIn,true)
                 renpy.pause(1/32)
                 self.hide(moveRightOut, true)
             else:
-                self.show("scared",ripos,moveRightIn,true)
+                self.show("scared",genpos,moveRightIn,true)
                 renpy.pause(1/32)
                 self.hide(moveLeftOut, true)
             self.numRuns += 1

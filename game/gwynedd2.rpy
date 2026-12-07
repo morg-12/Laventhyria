@@ -96,7 +96,7 @@ label gwyBreak2:
                 elif (escItem == "rubber duck"):
                     p "I [pHallRoute[1]]"
                 if (len(pHallRoute)>2):
-                    p "In the end, I [pHallRoute[2].]"
+                    p "In the end, I [pHallRoute[2]]."
             r2 "It certainly sounds like it was a harrowing experience. Was there anything you found particularly notable about the experience?"
             p "Well, it kept talking about how I was some kind of traitor or something. Some kind of deceiver who came from another realm to despoil this one, or something along those lines, and how something as despicable as myself needed to die."
             r2 "Well, that's certainly bizarre. Why would it think that? You're just an ordinary noble here. Or, well, as ordinary as a noble can be."

@@ -146,6 +146,9 @@ label ho1:
     jump expression ("talkChoice"+str(meetNum))
 label talkChoice1:
     $ meetNum += 1
+    $ al.hide(dis,true)
+    $ gw.hide(dis,true)
+    $ ho.hide(dis,true)
     menu:
         "Who would you like to speak to next?"
         "Alva" if not alTalk:
@@ -156,6 +159,9 @@ label talkChoice1:
             jump ho1
 label talkChoice2:
     $ meetNum += 1
+    $ al.hide(dis,true)
+    $ gw.hide(dis,true)
+    $ ho.hide(dis,true)
     menu:
         "Who would you like to speak to last?"
         "Alva" if not alTalk:
