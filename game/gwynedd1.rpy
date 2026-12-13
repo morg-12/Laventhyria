@@ -178,41 +178,7 @@ label gwyBreak1:
             menu:
                 "Would you like to go to the rooftop?"
                 "Yes":
-                    scene bg_rooftop
-                    with dis
-                    $ gw.show(idle,lefpos,dis,True)
-                    $ player.show(idle,ripos,dis,True)
-                    r2 "Wow, that really wasn't that hard!"
-                    p "Yeah, it wasn't. Oh, and look at the view!"
-                    "The two of you lay down on the floor and stare up at the sky."
-                    r2 "The sky sure is pretty, huh?"
-                    p "That it is!"
-                    r2 "I wonder how it would look at night..."
-                    p "So do I..."
-                    pause 0.5
-                    r2 "Maybe the two of us should come up here at night sometime?"
-                    p "Ah, being a bit daring, are we now?"
-                    $ gw.show("embarassed",lefpos,None,false)
-                    r2 "And what's that supposed to mean, hmm?"
-                    p "Nothing, nothing! It would be nice to come up here at night, though..."
-                    menu:
-                        "It could be nice to come up here with the others sometime...":
-                            pause 0.5
-                            r2 "Oh, right, the others! Yeah, it would..."
-                        "It could be nice to come up here sometime, just the two of us...":
-                            $ gw.show("pout",lefpos,None,False)
-                            r2 "And who's the daring one now, hmmmmm?"
-                            $ player.show("embarassed",ripos,none,False)
-                            p "What's that supposed to mean, huh?"
-                            r2 "I don't knoooooooow~"
-                            r2 "Well, I might invite you up here someday..."
-                            r2 "Or maybe I won't..."
-                            r2 "I guess you'll just have to seeeee~"
-                            $ player.show("pout",ripos,none,false)
-                            p "Hey, no fair!"
-                            r2 "Hehehe"
-                    $ gw.aff += 0.2
-                    jump bedroom
+                    jump expression "gwyneddRoof"+str(gw.roofVisits+1)
                 "No":
                     p "You do raise some pretty big concerns..."
                     p "I don't really know that it's safe, I guess... So we probably shouldn't go."
@@ -227,3 +193,40 @@ label gwyBreak1:
                             jump break_1
         "Never mind.":
             $ gw.refused()
+label gwyneddRoof1:
+    scene bg_rooftop
+    with dis
+    $ gw.show(idle,lefpos,dis,True)
+    $ player.show(idle,ripos,dis,True)
+    r2 "Wow, that really wasn't that hard!"
+    p "Yeah, it wasn't. Oh, and look at the view!"
+    "The two of you lay down on the floor and stare up at the sky."
+    r2 "The sky sure is pretty, huh?"
+    p "That it is!"
+    r2 "I wonder how it would look at night..."
+    p "So do I..."
+    pause 0.5
+    r2 "Maybe the two of us should come up here at night sometime?"
+    p "Ah, being a bit daring, are we now?"
+    $ gw.show("embarassed",lefpos,None,false)
+    r2 "And what's that supposed to mean, hmm?"
+    p "Nothing, nothing! It would be nice to come up here at night, though..."
+    menu:
+        "It could be nice to come up here with the others sometime...":
+            pause 0.5
+            r2 "Oh, right, the others! Yeah, it would..."
+        "It could be nice to come up here sometime, just the two of us...":
+            $ gw.show("pout",lefpos,None,False)
+            r2 "And who's the daring one now, hmmmmm?"
+            $ player.show("embarassed",ripos,none,False)
+            p "What's that supposed to mean, huh?"
+            r2 "I don't knoooooooow~"
+            r2 "Well, I might invite you up here someday..."
+            r2 "Or maybe I won't..."
+            r2 "I guess you'll just have to seeeee~"
+            $ player.show("pout",ripos,none,false)
+            p "Hey, no fair!"
+            r2 "Hehehe"
+    $ gw.aff += 0.2
+    $ gw.roofVisits += 1
+    jump bedroom

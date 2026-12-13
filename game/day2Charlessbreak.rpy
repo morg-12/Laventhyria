@@ -16,6 +16,7 @@ label break_2:
         "Talk to Lily":
             jump dmpBreak2
         "Go up onto the rooftop":
+            $ player.roofSuccess()
             jump roofBreak2
         "Go into the hallway":
             if (hallBanned):
@@ -74,7 +75,6 @@ label roofBreak2:
             play sound "Bell.ogg"
             p "Oh! Time for bed, I suppose!"
             "You rush down the stairs and to your bedroom."
-            jump bedroom
         "It would probably be more special if everyone could come up here and see it...":
             p "I'd love to bring the others up here to take a look at it. I wonder how they'd respond..."
             p "Lily probably already knows, since she's the one who told me, but there's a chance she might be surprised."
@@ -85,7 +85,6 @@ label roofBreak2:
             "The bell cuts off your train of thought."
             p "Oh, it's already this time? I suppose I'd best get to my bedroom, then."
             $ gb.aff += 0.05
-            jump bedroom
         "It's a nice view to see alone.":
             p "Truly, it is such a beautiful view."
             p "In fact, the silence seems almost to enhance it. I wonder, would this view be improved or worsened by the presence of others?"
@@ -95,4 +94,5 @@ label roofBreak2:
             p "Oh? Is it that time already?"
             p "Well, methinks that I should retire shortly. Fare thee well, beautiful sky!"
             $ gb.aff += 0.05
-            jump bedroom
+    $ player.roofVisits += 1
+    jump bedroom

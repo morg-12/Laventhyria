@@ -1,5 +1,17 @@
 init python:
     import math
+    def currentLabel():
+        
+    def SkipClass():
+        if (day%5 == 0 or day%21 == 0):
+            renpy.notify("This class is not skippable.")
+        elif (renpy._mcp_get_current_label):
+            aaa
+        renpy.notify("You are skipping the class to get to the break. This will cause you to miss class content, which could make it harder to pass this week's quiz or the test.")
+        renpy.notify("Note that you cannot skip any quizzes or tests.")
+        renpy.run(Confirm("Are you sure that you would like to skip this class?"))
+        if (renpy.confirm("Are you sure that you would like to skip the class?")):
+            renpy.jump("break_"+str(day))
     def matrixProblem(rightAnswers) -> list:
         numRows = len(rightAnswers)
         numCols = len(rightAnswers[0])
@@ -123,6 +135,17 @@ init python:
                     self.ima = Live2Ds(self.filepath,charFold = self.folder, fallback = Placeholder(base = self.gen,text = self.name),base=self.bass, aliases = self.alia, )
             else:
                 self.ima = renpy.displayable(self.filepath)
+        def roofSuccess():
+            randy = random.random()
+            logger = 1-1.0/(1+math.exp(-0.435(self.roofVisits-10)))
+            renpy.say(None,randy)
+            renpy.say(None,logger)
+            if(randy > logger):
+                renpy.jump("caughtR")
+            else:
+                if (self.name == pname):
+                    renpy.jump("roofBreak"+str(self.roofVisits + 1))
+                renpy.jump(self.name.lower()+"Roof"+str(self.roofVisits+1))
         def taskHandler(self) -> str:
             response = ""
             match self.taskNum:

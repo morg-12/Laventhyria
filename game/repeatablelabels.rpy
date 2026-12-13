@@ -150,3 +150,14 @@ label aroaceRoute:
                     dpc "I have to resume the tour for now, but if you want to hear about it another time, come talk to me during break time! If you want, I can tell you all about the history of aroace people here!"
                     $ dmp.aff += 0.1
             jump schooltour
+label caughtR:
+    p "Okay, let's go up to the rooftop!"
+    "As you go up the stairs, you feel an odd presence behind you."
+    t "Well, well, well. Look what we have here."
+    t "Two students from my class, sneaking up to the rooftop."
+    t "Now, I'm sure you must know that going onto the rooftop is expressly forbidden."
+    p "Y-yes..."
+    t "Excellent! So then you must also know the associated punishment."
+    t "That being..."
+    t "Expulsion."
+    t "That's right! As of this moment, you and your little friend here "

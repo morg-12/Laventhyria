@@ -122,6 +122,16 @@ label gwyBreak2:
             p "Bye!"
             $ gw.aff += 0.05
             jump bedroom
+        "We could go on the roof!":
+            if(gw.roofVisits >= 1):
+                r2 "We've gone before without issue, but I suppose there's always the chance that we get caught."
+                r2 "Maybe this is the time we get unlucky."
+                # Maybe add in a thing where the chance of getting caught increases progressively while remaining not too too big
+                # Logistic growth, 1-1/(1+e^(-0.435(roofVisits-10)))
+                # 50-50 at 10 visits, after 5 visits is 10.3% chance, 15 visits is 89.7% chance, 0 visits is 1.3%, 20 visits is 98.7% 
+                p "Maybe..."
+                r2 "On the other hand, if we make it up there successfully, there's an amazing view waiting for us."
+                p "That's a good point..."
         "Never mind.":
             $ gw.refused()
 label storyend:

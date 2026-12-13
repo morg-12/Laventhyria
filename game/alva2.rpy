@@ -136,14 +136,25 @@ label alvaBreak2:
             $ al.aff += 0.1
             jump bedroom
         "We could go up to the rooftop?":
-            r1 "Isn't it off limits?"
-            p "Well, it is, but from what I've heard, the lock's pretty old and rusty."
-            r1 "Hmm..."
-            r1 "I don't know..."
-            r1 "What if we get caught?"
+            if (al.roofVisits >= 1):
+                r1 "Hmm..."
+                r1 "We went up there without issue before, but I'm not sure if we should risk it again."
+                p "The view's really nice, though."
+                r1 "That it is, that it is."
+                r1 "I'm just not really sure if I think it's worth risking our status at this school for a view."
+                r1 "After all, what if we get caught?"
+                $ word = "After all, we didn't get caught last time, and I don't think I've heard of any changes in the teachers' routines since we last went."
+            else:
+                r1 "Isn't it off limits?"
+                p "Well, it is, but from what I've heard, the lock's pretty old and rusty."
+                r1 "Hmm..."
+                r1 "I don't know..."
+                r1 "What if we get caught?"
+                $ word = "We won't! They barely ever check up there, anyway."
             menu:
-                "We won't! They barely ever check up there, anyway.":
+                "[word]":
                     r1 "If you say so, but if we get in trouble, I'm pinning it all on you."
+                    
                     jump expression "alvaRoof"+str(al.roofVisits+1)
                 "I guess you're right...":
                     r1 "It's a bit disappointing, I suppose, but it's probably better to be safe."
