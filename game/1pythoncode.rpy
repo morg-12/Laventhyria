@@ -1,17 +1,25 @@
 init python:
-    import math
-    def currentLabel():
+    import math,random
+    def currentLabel(name, abnormal):
+        if not (name.startswith("_")):
+            store.curLab = name
+    config.label_callback = currentLabel
         
     def SkipClass():
         if (day%5 == 0 or day%21 == 0):
             renpy.notify("This class is not skippable.")
-        elif (renpy._mcp_get_current_label):
-            aaa
+            return
+        elif not ("class" in curLab):
+            renpy.notify("You are not in a class.")
+            return
         renpy.notify("You are skipping the class to get to the break. This will cause you to miss class content, which could make it harder to pass this week's quiz or the test.")
         renpy.notify("Note that you cannot skip any quizzes or tests.")
-        renpy.run(Confirm("Are you sure that you would like to skip this class?"))
-        if (renpy.confirm("Are you sure that you would like to skip the class?")):
-            renpy.jump("break_"+str(day))
+        jumpString = ""
+        if (day == 1):
+            jumpString = "introductions"
+        else:
+            jumpString = "break_[str(day)]"
+        renpy.run(Confirm("Are you sure that you would like to skip this class?",Jump(jumpString)))
     def matrixProblem(rightAnswers) -> list:
         numRows = len(rightAnswers)
         numCols = len(rightAnswers[0])
@@ -88,7 +96,6 @@ init python:
             renpy.say(hA,"HOW COULD YOU???")
             ho.aff -= 0.3
             nvl_clear()
-            
     class Char:
         ima  = None
         taskNum = 0
@@ -96,6 +103,8 @@ init python:
         idNum = ""
         name = " "
         genChooser = 120983736720298382937289
+        refusedList = []
+        denialList = []
         roofWith = True
         denied = False
         isIma = False
@@ -119,6 +128,8 @@ init python:
             self.isL2D = isL2D
             self.customFallback = customFallback
             self.genChooser = genChooser
+            self.refusedList = refusedList
+            self.denialList = denialList
             if (isL2D):
                 if (canBib):
                     self.alia["avf"]="bibac"
@@ -135,12 +146,24 @@ init python:
                     self.ima = Live2Ds(self.filepath,charFold = self.folder, fallback = Placeholder(base = self.gen,text = self.name),base=self.bass, aliases = self.alia, )
             else:
                 self.ima = renpy.displayable(self.filepath)
-        def roofSuccess():
+        def roofSuccess(self):
+            store.caRBut = []
+            store.caRLab = []
+            store.caughtOrigin = ""
             randy = random.random()
-            logger = 1-1.0/(1+math.exp(-0.435(self.roofVisits-10)))
-            renpy.say(None,randy)
-            renpy.say(None,logger)
+            logger = 1-1.0/(1+math.exp(-0.435*(self.roofVisits-10)))
+            renpy.say(None,str(randy))
+            renpy.say(None,str(logger))
+            randy = 100000
             if(randy > logger):
+                store.caughtOrigin = self.name
+                store.caRBut.append("Return to the break.")
+                store.caRLab.append("break_"+str(day))
+                if (self.name != pname):
+                    store.caRLab.append(f"{caughtOrigin.lower()}Break{str(day)}")
+                    store.caRBut.append(f"Return to speaking with {self.name}.")
+                    renpy.say(None,str(caRBut))
+                    renpy.say(none,str(caRLab))
                 renpy.jump("caughtR")
             else:
                 if (self.name == pname):
@@ -199,6 +222,8 @@ init python:
             if (self.idNum != "004"):
                 for phrase in self.denialList:
                     renpy.say(self.name,phrase)
+                renpy.say(self.name,"So there.")
+                renpy.jump("break_[str(day)]")
             else:
                 for i, lis in enumerate(self.denialList):
                     if (i==self.numDenials):
@@ -208,7 +233,7 @@ init python:
                 if (self.numDenials >= 4):
                     for phrase in self.denialList[3]:
                         renpy.say(self.name,phrase)
-            renpy.jump("break_"+str(day))
+                renpy.jump("break_"+str(day))
         def run(self, speed = 32.0):
             moveLeftIn = MoveTransition(16.0/speed,enter = offscreenleft)
             moveRightIn = MoveTransition(16.0/speed, enter = offscreenright)

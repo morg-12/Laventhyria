@@ -1,3 +1,11 @@
+# Lists for the spy interaction with Alva
+default spyBut = ["Talking with Alva","Break Period"]
+default spyLab = []
+default spyMes = "Never take candy from a stranger."
+# Lists for getting caught going to the roof (during the first quarter)
+default caughtOrigin = ""
+default caRBut = []
+default caRLab = []
 # Lists for the watching what happens choice for a gas duck in hallwayescape
 default gasCho = ["Run for it!"]
 default gasLab = ["hallRun", "escFail"]

@@ -154,8 +154,7 @@ label alvaBreak2:
             menu:
                 "[word]":
                     r1 "If you say so, but if we get in trouble, I'm pinning it all on you."
-                    
-                    jump expression "alvaRoof"+str(al.roofVisits+1)
+                    $ al.roofSuccess()
                 "I guess you're right...":
                     r1 "It's a bit disappointing, I suppose, but it's probably better to be safe."
                     jump break_2

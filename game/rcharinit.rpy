@@ -1,4 +1,6 @@
 label introductions:
+    scene bg_classroom
+    $ dmp.show("idle",genpos,dis,true)
     dpc "I wanted to introduce you to some of our classmates! Here's Alva, Gwynedd, and Hoshi! You should go introduce yourself to them!"
     menu:
         "Who do you want to introduce yourself to first?"
@@ -85,7 +87,6 @@ label gwy1:
             r2 "Well, thanks for showing your true colors early. At least now, I know who to avoid."
             $ gw.aff -= 0.2
             r2 "Hopefully I never see you again, you scum of the earth."
-            jump expression ("talkChoice"+str(meetNum))
         "What does that even mean?":
             r2 "I think I just explained it..."
             r2 "Well, I suppose I can do it again. See, basically, there's that wheel that decides if you get to go, right? But a lot of the slots get bought up by nobles beforehand, so there's often only a couple spots left for anybody else."

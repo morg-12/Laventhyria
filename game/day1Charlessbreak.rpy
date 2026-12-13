@@ -1,4 +1,6 @@
 label break_1:
+    scene bg_classroom
+    with dis
     menu:
         "What would you like to do during your break?"
         "Talk to Alva":
@@ -8,14 +10,15 @@ label break_1:
         "Talk to Gwynedd":
             if not gwTalk:
                 jump gwy1
-            jump gwyBreak1
+            jump gwyneddBreak1
         "Talk to Hoshi":
             if not hoTalk:
                 jump ho1
-            jump hoBreak1
+            jump hoshiBreak1
         "Talk to Lily":
             jump dmpBreak1
         "Go up to the rooftop":
+            $ player.roofSuccess()
             jump roofBreak1
         "Go into the hallway":
             jump hallBreak

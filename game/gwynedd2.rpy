@@ -1,4 +1,4 @@
-label gwyBreak2:
+label gwyneddBreak2:
     $ gw.show("idle",genpos,dis,true)
     if (gw.denied):
         $ gw.refuse()

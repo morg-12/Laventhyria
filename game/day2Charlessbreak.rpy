@@ -1,18 +1,14 @@
 label break_2:
-    dpc "Hi again, [pname]! I know yesterday must have been overwhelming, but I'm glad to see that you're still doing well."
-    dpc "Now, enjoy your break! The school is your oyster!"
-    if (hallBanned):
-        dpc "Well, except for the hallway. You know how that went last time, and I really don't want you to die. None of us do."
-        dpc "We may never know what that entity is getting up to, but I certainly don't trust it."
     scene bg_classroom
+    with dis
     menu:
         "What would you like to do during this break period?"
         "Talk to Alva":
             jump alvaBreak2
         "Talk to Gwynedd":
-            jump gwyBreak2
+            jump gwyneddBreak2
         "Talk to Hoshi":
-            jump hoBreak2
+            jump hoshiBreak2
         "Talk to Lily":
             jump dmpBreak2
         "Go up onto the rooftop":

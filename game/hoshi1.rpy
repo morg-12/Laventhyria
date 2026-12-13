@@ -1,4 +1,4 @@
-label hoBreak1:
+label hoshiBreak1:
     $ ho.show("idle",genpos,dis,true)
     if (ho.denied):
         $ ho.refuse()

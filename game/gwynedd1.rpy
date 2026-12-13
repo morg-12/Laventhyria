@@ -1,4 +1,4 @@
-label gwyBreak1:
+label gwyneddBreak1:
     if (gw.denied):
         $ gw.refuse()
     $ gw.show("idle",genpos,dis,True)
@@ -188,7 +188,7 @@ label gwyBreak1:
                     menu:
                         "Would you like to keep speaking with Gwynedd or return to the break menu?"
                         "Gwynedd":
-                            jump gwyBreak1
+                            jump gwyneddBreak1
                         "Break Menu":
                             jump break_1
         "Never mind.":

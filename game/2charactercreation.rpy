@@ -76,4 +76,6 @@ label cselect:
             
         "2(Right)":
             $ player = playerm
+    $ playerf.name = pname
+    $ playerm.name = pname
     jump begin

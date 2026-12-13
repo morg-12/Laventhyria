@@ -69,10 +69,7 @@ label spy:
     r1 "Acts fast, right? I call this one Azumarine. Your bosses aren't the only ones who have this on hand."
     with fade
     scene bg_dark
-    default spyBut = ["Talking with Alva","Break Period"]
-    default spyLab = []
     $ spyLab = ["alvaBreak"+str(day),"break_"+str(day)]
-    default spyMes = "Never take candy from a stranger."
     call screen death(spyBut,spyLab,spyMes)
 label aroaceRoute:
     if aroaceRouteStarted:
@@ -150,14 +147,27 @@ label aroaceRoute:
                     dpc "I have to resume the tour for now, but if you want to hear about it another time, come talk to me during break time! If you want, I can tell you all about the history of aroace people here!"
                     $ dmp.aff += 0.1
             jump schooltour
+label break_0:
+    "Hello! If you've reached this label, something's gone quite wrong."
+    return
+label talkChoice0:
+    "Hello! If you've reached this label, something's gone quite wrong."
+    return
 label caughtR:
+    scene bg_staircase
+    $ player.show("idle",genpos,dis,true)
     p "Okay, let's go up to the rooftop!"
     "As you go up the stairs, you feel an odd presence behind you."
-    t "Well, well, well. Look what we have here."
-    t "Two students from my class, sneaking up to the rooftop."
+    unk "Well, well, well. Look what we have here."
+    "You turn around to see your teacher, looking quite disappointed."
+    t "Students from my class, sneaking up to the rooftop? I expected better, but perhaps I should not have."
     t "Now, I'm sure you must know that going onto the rooftop is expressly forbidden."
     p "Y-yes..."
     t "Excellent! So then you must also know the associated punishment."
     t "That being..."
     t "Expulsion."
-    t "That's right! As of this moment, you and your little friend here "
+    t "That's right! As of this moment, you are officially expelled from this school."
+    if (caughtOrigin != pname):
+        t "You too, [caughtOrigin]!"
+    scene bg_classroom
+    call screen death(caRBut,caRLab,"Logistic")

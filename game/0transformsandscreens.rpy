@@ -65,6 +65,7 @@ screen multitapquicktime(choices,time,labels,numTaps):
 screen death(buttonNames,jumpLabels,deathMessage):
 # A basic attempt at making a death screen.
     modal True
+    add "images/staying_up_late.png"
     vbox:
         align(0.5,0.2)
         text "Game Over":

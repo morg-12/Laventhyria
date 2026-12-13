@@ -397,5 +397,12 @@ label c2postq4:
     t "On the board is the basic structure for a matrix in echelon form. While the number of rows and columns may not match this across all echelon form matrices, this can still be a helpful tool in identifying one in the wild."
     t "You'll especially want to remember the details about where nonzero digits would go. Remember, in echelon form, the entries in the columns above a leading entry don't need to be zero."
     t "Well, that's all for today. Have a good break period, and remember to keep all this knowledge in good shape for tomorrow."
-    #call screen matrixproblem()
-jump break_2
+    scene bg_classroom
+    with dis
+    $ dmp.show("idle",genpos,dis,true)
+    dpc "Hi again, [pname]! I know yesterday must have been overwhelming, but I'm glad to see that you're still doing well."
+    dpc "Now, enjoy your break! The school is your oyster!"
+    if (hallBanned):
+        dpc "Well, except for the hallway. You know how that went last time, and I really don't want you to die. None of us do."
+        dpc "We may never know what that entity is getting up to, but I certainly don't trust it."
+    jump break_2
