@@ -84,8 +84,24 @@ label gwyneddBreak2:
             jump storyend
         "What's your favorite thing about the nobility?":
             r2 "My favorite thing? Wow, you're not making this easy, are you?"
-            p "Nope! I thought it could be fun to challenge you a bit, you know? See "
-            r2 ""
+            p "Nope! I thought it could be fun to challenge you a bit, you know? See how you feel about different things, or something like that."
+            r2 "Hmm... I guess my favorite thing about the nobility would have to be you."
+            $ gw.hide(dis,True)
+            $ player.show("pout",genpos,dis,true)
+            p "You're supposed to take the question seriously!"
+            $ player.hide(dis,True)
+            r2 "Oh, is someone embarassed?"
+            r2 "Well, I guess if we're going for something more serious, I'll have to think."
+            r2 "I guess the noble governing over the region where my family lives isn't exactly the worst person. They tend to rule mostly fairly over judgements brought to them."
+            r2 "Or that's what I know of, at least. According to official statistics (which could be fudged to make them look better), about a third of the noble-commoner disputes brought to the governing noble are ruled in favor of the commoner, with 40% ruled in favor of the noble and approximately 26.7% being thrown out."
+            r2 "Of the 26.7% thrown out, about 60% are with a noble as the defendant and 40% have a noble plaintiff."
+            p "Wow, you've really studied these things, huh?"
+            r2 "I mean, yeah! I do want to know how much the person governing where my family lives seems to care about my family, so it's pretty important that I know this kind of stuff."
+            r2 "The tax rate in their domain is pretty low, relatively. I think it's around 10% on annual income for us, 9% on sales, and 1.2% on property, assessed at full market value."
+            r2 "If I remember correctly, the income tax scales based on how much annual income you have, too. So for our family, which makes about a hundred fifty thousand levants annually, we're taxed 10% of our income." 
+            r2 "However, someone who makes closer to three hundred thousand levants annually would have a 19% income tax, while someone making a million's gotta pay about 25% of their income."
+            r2 "Of course, the people who're making that much will have their own ways of evading the tax, but the government offices do actively look for and shut down tax loopholes."
+            r2 "We've also got some unemployment services and the like."
         "About that incident..." if gw.oathBound:
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."

@@ -157,8 +157,6 @@ init python:
                 if (self.name != pname):
                     store.caRLab.append(f"{caughtOrigin.lower()}Break{str(day)}")
                     store.caRBut.append(f"Return to speaking with {self.name}.")
-                    renpy.say(None,str(caRBut))
-                    renpy.say(none,str(caRLab))
                 renpy.jump("caughtR")
             else:
                 if (self.name == pname):
