@@ -82,6 +82,10 @@ label gwyneddBreak2:
                             r2 "That makes sense. After all, I was trying not to take up too much of your time talking about it, so I skipped over a lot."
                             jump storyquestions
             jump storyend
+        "What's your favorite thing about the nobility?":
+            r2 "My favorite thing? Wow, you're not making this easy, are you?"
+            p "Nope! I thought it could be fun to challenge you a bit, you know? See "
+            r2 ""
         "About that incident..." if gw.oathBound:
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."
@@ -132,6 +136,46 @@ label gwyneddBreak2:
                 p "Maybe..."
                 r2 "On the other hand, if we make it up there successfully, there's an amazing view waiting for us."
                 p "That's a good point..."
+                r2 "Hmmmmmmm..."
+                r2 "I'm not sure which we should pick, so I'll leave it up to you!"
+                r2 "If you get us expelled, though, I won't forgive you."
+            else:
+                r2 "Isn't it off limits?"
+                p "It is... Kinda..."
+                p "But from what I hear, the lock's rusty and broken, so much so that you could poke it and it would open."
+                r2 "But wouldn't they be checking it to make sure nobody's up there?"
+                p "My sources tell me no."
+                r2 "What sources? Also, didn't that one noble kid push a commoner off the roof once? ARE YOU TRYING TO KILL ME TOO?????"
+                p "NO, I'M NOT!"
+                r2 "O-okay... Well, I'm still not that sure, but if you want, I guess we can go up there..."
+            menu:
+                "Let's go up!":
+                    $ gw.roofSuccess()
+                "Never mind...":
+                    p "You're right... It could be dangerous, after all."
+                    if (gw.roofVisits >= 1):
+                        p "We went up there successfully before, but we don't know how often the teachers check or anything like that."
+                    r2 "That's true. It is a bit disappointing that we can't go, but that's what's probably safest for us."
+                    r2 "If you want to go up some other time, though, I'm not opposed!"
+                    menu:
+                        "Would you like to keep speaking with Gwynedd or return to the break menu?"
+                        "Gwynedd":
+                            jump gwyneddBreak2
+                        "Break Menu":
+                            jump break_2
+        "I'm not sure...":
+            r2 "You're not sure what to talk about, and neither am I..."
+            r2 "Hmm..."
+            r2 "I guess we could just sit here and see if we think of anything to talk about..."
+            "Hours pass like minutes as the two of you sit together."
+            "You thought of something, but refrained from voicing it out of a fear of breaking the silence."
+            "The silence continues uninterrupted as the sky outside shifts into a deep orange."
+            play sound "Bell.ogg"
+            r2 "Oh! I'd almost lost track of time there."
+            r2 "Well, I hope that was as peaceful and potentially enjoyable for you as it was for me!"
+            r2 "Bye!"
+            p "Bye!"
+            jump bedroom
         "Never mind.":
             $ gw.refused()
 label storyend:

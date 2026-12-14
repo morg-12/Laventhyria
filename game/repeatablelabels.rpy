@@ -170,4 +170,4 @@ label caughtR:
     if (caughtOrigin != pname):
         t "You too, [caughtOrigin]!"
     scene bg_classroom
-    call screen death(caRBut,caRLab,"Logistic")
+    call screen death(caRBut,caRLab,"Logistic Growth is a deadly beast.")

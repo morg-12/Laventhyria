@@ -152,13 +152,8 @@ init python:
             store.caughtOrigin = ""
             randy = random.random()
             logger = 1-1.0/(1+math.exp(-0.435*(self.roofVisits-10)))
-            renpy.say(None,str(randy))
-            renpy.say(None,str(logger))
-            randy = 100000
             if(randy > logger):
                 store.caughtOrigin = self.name
-                store.caRBut.append("Return to the break.")
-                store.caRLab.append("break_"+str(day))
                 if (self.name != pname):
                     store.caRLab.append(f"{caughtOrigin.lower()}Break{str(day)}")
                     store.caRBut.append(f"Return to speaking with {self.name}.")
@@ -223,7 +218,7 @@ init python:
                 for phrase in self.denialList:
                     renpy.say(self.name,phrase)
                 renpy.say(self.name,"So there.")
-                renpy.jump("break_[str(day)]")
+                renpy.jump(f"break_{str(day)}")
             else:
                 for i, lis in enumerate(self.denialList):
                     if (i==self.numDenials):

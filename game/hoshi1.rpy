@@ -134,36 +134,7 @@ label hoshiBreak1:
             menu:
                 r3 "Well, I'm not entirely sure, but I guess if you want to go, we can go..."
                 "Go":
-                    p "Okay, then! Let's go on up and talk about stuff or whatever!"
-                    scene bg_rooftop
-                    with dis
-                    $ ho.show("idle",lefpos,dis,True)
-                    $ player.show("idle",ripos,dis,True)
-                    r3 "Wow, it feels really nice up here!"
-                    p "The view's amazing too..."
-                    "The two of you lay down on your backs and look up at the sky."
-                    r3 "This sky sure is pretty, huh?"
-                    p "That it is..."
-                    r3 "I wonder how it would look at night..."
-                    pause 0.5
-                    r3 "Maybe we could come up here sometime at night?"
-                    p "Acting a bit daring, are we?"
-                    $ ho.show("embarassed",lefpos,None,false)
-                    r3 "W-well, wouldn't it be nice?"
-                    p "That it would..."
-                    menu:
-                        "Maybe we could come up here sometime with everyone else...":
-                            pause 0.5
-                            r3 "Oh, right!"
-                            r3 "That would be nice too..."
-                        "It would certainly be fun...":
-                            r3 "Maybe I'll invite you up here sometime!"
-                            r3 "O-or not..."
-                            r3 "It would be pretty embarassing..."
-                            p "Wow, you really fizzled out on that one, huh?"
-                            r3 "Well, it's embarassing, right?"
-                    $ ho.aff += 0.2
-                    jump bedroom
+                    $ ho.roofSuccess()
                 "Don't go":
                     p "I guess it could be pretty bad to go somewhere I've never been before, especially if it could be a risk to my academic career..."
                     r3 "True..."
@@ -172,3 +143,34 @@ label hoshiBreak1:
                     jump break_1
         "Never mind":
             $ ho.refused()
+label hoshiRoof1:
+    p "Okay, then! Let's go on up and talk about stuff or whatever!"
+    scene bg_rooftop
+    with dis
+    $ ho.show("idle",lefpos,dis,True)
+    $ player.show("idle",ripos,dis,True)
+    r3 "Wow, it feels really nice up here!"
+    p "The view's amazing too..."
+    "The two of you lay down on your backs and look up at the sky."
+    r3 "This sky sure is pretty, huh?"
+    p "That it is..."
+    r3 "I wonder how it would look at night..."
+    pause 0.5
+    r3 "Maybe we could come up here sometime at night?"
+    p "Acting a bit daring, are we?"
+    $ ho.show("embarassed",lefpos,None,false)
+    r3 "W-well, wouldn't it be nice?"
+    p "That it would..."
+    menu:
+        "Maybe we could come up here sometime with everyone else...":
+            pause 0.5
+            r3 "Oh, right!"
+            r3 "That would be nice too..."
+        "It would certainly be fun...":
+            r3 "Maybe I'll invite you up here sometime!"
+            r3 "O-or not..."
+            r3 "It would be pretty embarassing..."
+            p "Wow, you really fizzled out on that one, huh?"
+            r3 "Well, it's embarassing, right?"
+    $ ho.aff += 0.2
+    jump bedroom

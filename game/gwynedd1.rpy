@@ -178,7 +178,7 @@ label gwyneddBreak1:
             menu:
                 "Would you like to go to the rooftop?"
                 "Yes":
-                    jump expression "gwyneddRoof"+str(gw.roofVisits+1)
+                    $ gw.roofSuccess()
                 "No":
                     p "You do raise some pretty big concerns..."
                     p "I don't really know that it's safe, I guess... So we probably shouldn't go."
@@ -196,8 +196,8 @@ label gwyneddBreak1:
 label gwyneddRoof1:
     scene bg_rooftop
     with dis
-    $ gw.show(idle,lefpos,dis,True)
-    $ player.show(idle,ripos,dis,True)
+    $ gw.show("idle",lefpos,dis,True)
+    $ player.show("idle",ripos,dis,True)
     r2 "Wow, that really wasn't that hard!"
     p "Yeah, it wasn't. Oh, and look at the view!"
     "The two of you lay down on the floor and stare up at the sky."
