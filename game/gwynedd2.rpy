@@ -90,6 +90,7 @@ label gwyneddBreak2:
             $ player.show("pout",genpos,dis,true)
             p "You're supposed to take the question seriously!"
             $ player.hide(dis,True)
+            $ gw.show("idle",genpos,dis,true)
             r2 "Oh, is someone embarassed?"
             r2 "Well, I guess if we're going for something more serious, I'll have to think."
             r2 "I guess the noble governing over the region where my family lives isn't exactly the worst person. They tend to rule mostly fairly over judgements brought to them."
@@ -102,6 +103,24 @@ label gwyneddBreak2:
             r2 "However, someone who makes closer to three hundred thousand levants annually would have a 19% income tax, while someone making a million's gotta pay about 25% of their income."
             r2 "Of course, the people who're making that much will have their own ways of evading the tax, but the government offices do actively look for and shut down tax loopholes."
             r2 "We've also got some unemployment services and the like."
+            r2 "The local government provides people or families determined to have low income with checks that they can redeem at the local bank for money to keep themselves and/or their families alive."
+            r2 "They also get involved with ending a family's mortgage if they're found to be struggling to pay it off. They do, however, institute a smaller mortgage, which I'm not as much of a fan of."
+            r2 "They do need to keep funds coming in, so I can sort of see why they're doing it, but it does feel a little bit wrong."
+            r2 "They do also seem to have differing levels of property taxation based on the home's value and on the reported income of the occupier. Of course, it's reported income, so there's always the risk of those kinds of people underreporting to get out of it."
+            r2 "From what I hear, though, they're pretty good at noticing when something doesn't add up. Like, say, if someone's throwing parties with the upper class, but reports only making five hundred thousand levants annually. They've got some pretty strict penalties in place for those who do it, too."
+            r2 "The nobles and wealthy commoners don't exactly have much room to complain, either, since tax evasion is defrauding the government, and if you try and oppose restrictions, you look either like a defrauder yourself or like you support people defrauding the government."
+            r2 "Defrauding the government is considered treason, both legally and socially, and since a lot of the nobility is very nationalist, they would look down upon anyone who supported treasonous acts. Even if you don't get punished for the crime, you'd be shunned for life, basically."
+            r2 "It's a pretty effective barrier to keep nobles from opposing these taxation laws and the wealthy in general from trying to evade taxes. After all, if you're caught tax evading, not only will you be stripped of your title, holdings, and 90% of your fortune and banned from entering the nobility for two censuses, but your house's name will be spat upon for years."
+            r2 "Even if you do manage to drag yourself back up after all that, you'll never again be accepted amongst the nobility. Or at least, not unless you change your house name. Even then, the government keeps close tabs on anyone found to have commited treason in some form, so a name change won't get you past your ban."
+            r2 "And opposing these anti-tax evasion measures will draw the ire of your fellow nobles, and they'll be unlikely to view you favorably in the future. You might not notice it at first, but people will start not inviting you to parties, or you'll be blacklisted from noble societies."
+            r2 "Eventually, you'll find yourself all alone, and anyone who dares associate with you will suffer the consequences. I'm sure many nobles would consider this a fate worse than death, second only to being stripped of your titles and holdings."
+            r2 "As for the wealthy commoners, they're probably striving to become nobles themselves. As such, they obviously don't want to mess up their chances of getting into the upper circles before they're even in. If a common house is caught tax evading, 90% of their fortune is confiscated by the local governor and they are banned for two censuses."
+            r2 "For both nobles and commoners, the income confiscated is split between the local governor and the Levants, the central government. It's split 70-20, with the governor doing with the 70% as they wish. In our case, our local noble puts 90% of it into the government's welfare programs, taking 10% for themselves."
+            r2 "Coming back to our local noble, their strategy of using the nobility's disdain towards treason to keep the wealthy from protesting the punishment for tax evasion certainly seems like it would be an effective one, in my experience. The power of social norms sure is formidable, huh?"
+            p "That it is, that it is."
+            r2 "If a lower income family is found to be underreporting income, the government investigates their situation before taking action, though."
+            p "That's certainly different from how they treat higher income families, but it makes sense, I suppose."
+            r2 ""
         "About that incident..." if gw.oathBound:
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."
