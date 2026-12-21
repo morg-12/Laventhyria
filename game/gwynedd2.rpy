@@ -136,7 +136,8 @@ label gwyneddBreak2:
             r2 "So I guess it's possible that the entire nation having better governors wouldn't do anything to stop a revolution from forming. It would make life better for the people, though, at least for a little while. That would probably be nice."
             r2 "Regardless, that's a massive fantasy, and there's no way that it's even remotely feasible. Besides, our governor's not perfect. There is, of course, the issue of the bias in rulings. It's a lot less than with other governors, but it's certainly still evident."
             r2 "Plus, while many of the systems related to welfare are pretty even, the judicial system can be pretty bad, and there's definitely issues with the police system. It's said that a commoner caught stealing from a noble store could face up to twenty years, while a noble caught stealing from a common store usually gets off with a slap on the wrist."
-            r2 "These kinds of things do usually become cases, but with quite a bit of the "
+            r2 "These kinds of things do usually become cases, but with quite a bit of the judicial system being heavily biased toward the noble side of the disputes, it's unlikely you'll get anywhere with your appeal."
+            r2 "That said, the noble typically gets involved in these kinds of cases if they get appealed, and they're quite a bit less biased, but I feel like we shouldn't need the governing noble to get involved for the judicial system to not heavily bias against one group of people."
         "About that incident..." if (gw.oathBound):
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."
