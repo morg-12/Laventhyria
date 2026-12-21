@@ -117,6 +117,9 @@ label gwyneddBreak2:
             r2 "As for the wealthy commoners, they're probably striving to become nobles themselves. As such, they obviously don't want to mess up their chances of getting into the upper circles before they're even in. If a common house is caught tax evading, 90% of their fortune is confiscated by the local governor and they are banned for two censuses."
             r2 "For both nobles and commoners, the income confiscated is split between the local governor and the Levants, the central government. It's split 70-20, with the governor doing with the 70% as they wish. In our case, our local noble puts 90% of it into the government's welfare programs, taking 10% for themselves."
             r2 "Coming back to our local noble, their strategy of using the nobility's disdain towards treason to keep the wealthy from protesting the punishment for tax evasion certainly seems like it would be an effective one, in my experience. The power of social norms sure is formidable, huh?"
+            $ gw.hide(dis,true)
+            $ player.show("idle",lefpos,dis,true)
+            $ gw.show("idle",ripos,dis,true)
             p "That it is, that it is."
             r2 "If a lower income family is found to be underreporting income, the government investigates their situation before taking action, though."
             p "That's certainly different from how they treat higher income families, but it makes sense, I suppose."
@@ -136,8 +139,65 @@ label gwyneddBreak2:
             r2 "So I guess it's possible that the entire nation having better governors wouldn't do anything to stop a revolution from forming. It would make life better for the people, though, at least for a little while. That would probably be nice."
             r2 "Regardless, that's a massive fantasy, and there's no way that it's even remotely feasible. Besides, our governor's not perfect. There is, of course, the issue of the bias in rulings. It's a lot less than with other governors, but it's certainly still evident."
             r2 "Plus, while many of the systems related to welfare are pretty even, the judicial system can be pretty bad, and there's definitely issues with the police system. It's said that a commoner caught stealing from a noble store could face up to twenty years, while a noble caught stealing from a common store usually gets off with a slap on the wrist."
-            r2 "These kinds of things do usually become cases, but with quite a bit of the judicial system being heavily biased toward the noble side of the disputes, it's unlikely you'll get anywhere with your appeal."
+            r2 "These kinds of things do usually become legal cases, but with quite a bit of the judicial system being heavily biased toward the noble side of the disputes, it's unlikely you'll get anywhere with your case at first."
             r2 "That said, the noble typically gets involved in these kinds of cases if they get appealed, and they're quite a bit less biased, but I feel like we shouldn't need the governing noble to get involved for the judicial system to not heavily bias against one group of people."
+            r2 "As for the whole stuff with commoners being stolen from by nobles, those courts usually rule for the noble before the governor gets involved, which matches with the whole theme of these courts being heavily biased towards the nobility. Those judges love them a good bit of pandering to the nobility, huh?"
+            r2 "Maybe if we had trials by a jury of our peers, it could be better? Except then that would mean that a noble would be tried by a jury of fellow nobles, so they'd probably always get off free. Hmm..."
+            p "I suppose there's a lot that can't be fixed without abolishing this class-based society, huh?"
+            r2 "It certainly seems like it, yeah. Of course, nobles probably aren't gonna be the most eager to give up all these privileges they have, so there'll probably have to be a revolution before we can achieve that goal."
+            menu: 
+                p "The idea of a revolution seems..."
+                "Intriguing":
+                    "a"
+                "A bit scary":
+                    "b"
+                "Ill-advised":
+                    r2 "What do you mean, it seems ill-advised?"
+                    menu:
+                        p "{i}What should I talk about?{/i}"
+                        "Talk about the previous revolution":
+                            p "I mean, think about it. After the last revolution here, what changed?"
+                            r2 "Well, for one, there was an Assembly composed of representatives from the nobility and the common people alike. They made decisions by voting, where each representative had a singular vote and the majority decision was taken. For decisions that were yes/no and had a critical impact on the nation if yes was voted for, a 2/3 supermajority was needed."
+                            r2 "So, what about it? Why is it that it would turn out so bad?"
+                            p "Well, let's see. Five hundred years ago, the Assembly consisted of democratically elected officials in some areas, reigning nobles in others, and uniquely the only merchant house amongst them, the House of Levant, represented by its head. For the first couple years, it was the Demon Trader himself, Philocrates Levant, in the Assembly."
+                            p "After he died from his wounds, his son took over. But even in his time, the Levants were twisting the system. After a decade or two had passed, they effectively {b} were {/b} the Assembly. The only things they couldn't do were those that required a supermajority. Those were, of course, the ones that they wanted to do most."
+                            p "Then, ever so conveniently, all the Assembly members started dying out. If I remember correctly, Duchess Tranoctivaga of Alapethros was one of the first to go, right?"
+                            r2 "It's Abastranoctivaga, but the rest is correct, yes."
+                            p "Okay! So the rest of the Assembly started dying out. Then ol' Philautocrates Levant, the son of Philocrates, took advantage of his position as the final member of the Assembly to force through a declaration of emergency, utilizing the existing laws about emergency that granted all emergency powers to the Assembly and froze appointments to the Assembly, and the rest is history."
+                            r2 "Thanks for the history lesson, I guess, but what does this have to do with why a revolution's ill-advised?"
+                            menu:
+                                "Talk about the Assembly":
+                                    p "It certainly was an interesting failure of democracy, but wouldn't there still be the possibility of issues even without the Levants?"
+                                    r2 "What do you mean by that?"
+                                    p "Well, let's see. The Levants held immense economic power, which is how they managed to gain so many more votes than intended. They were certainly unusual in that regard. However, it's not impossible that something similar could have happened."
+                                    p "At the time, the nobles who held duchy titles were those with the most expansive estates, which were often also the most profitable. As one might imagine, a democratically elected mayor or governor is unlikely to be able to acquire as much income from their lands as a noble holder of equally sized land might."
+                                    p "A democratically elected ruler is beholden to the will of their people, after all, and if they attempt to exploit their position or their people, they will quickly find themselves ejected. This means that they would likely also be more susceptible to bribes."
+                                    p "Additionally, the Assembly system made the votes of the Assembly private, with only the final result and the number of votes for each choice being released publicly. This meant that it would be difficult for the people in a democratically elected area to know that their representative is being bribed."
+                                    p "The system was pretty smart in that it didn't make cities within a county or state governor's domain have their own votes, but the inequality in the sizes and profitability of domains in the Assembly means that the Assembly system practically encouraged bribery." 
+                                    p "If a duchess wants to pass something that helps her more than others, she can just bribe a couple of mayors who're pretty poor and boom! Law passed. If there's somebody who's unwilling, she's probably the best equipped to hire someone to dig up dirt on them and blackmail them into joining in."
+                                    p "Pretty soon, you've got a couple rich people who're dominating the Assembly. And odds are they're not the elected officials."
+                                    p "So, yeah! I feel like the Assembly system might've been bound to fail from the start."
+                                    r2 "I mean, that's pretty interesting, but how does it relate to the revolution?"
+                                    p "Well, the last revolution put into power a system that's basically set up in such a way that it's likely to create an oligarchy or dictatorship pretty rapidly."
+                                    r2 "I mean, the fact that you've even thought this far makes me think that we've probably learned enough from that that we could probably avoid that error next time."
+                                "Talk about the issues with the revolution and its funding":
+                                    p "Well, the revolution back then was funded and supported by the Levants, who used their dominance over the markets and their deep coffers to supply the revolution with all the goods they could ever need (at a slight discount), while keeping it out of the hands of the Skorg-Miloquises."
+                                    p "That landed them on the Assembly after the revolution, which allowed them to keep expanding their influence and income until they were ready for siezing power."
+                                    p "But if you think about it, any revolution could fall victim to the same trap, don't you think?"
+                                    r2 "What do you mean?"
+                                    p "Revolutionary movements aren't usually the most eager to be transparent about their sponsors. After all, if they are, those sponsors'll probably be gone pretty fast, whether they get caught by the feds or just want to keep it hush hush."
+                                    r2 "I'd say that makes sense, right?"
+                                    p "I agree. However, that does pose an issue, doesn't it? If a revolution's got a few sponsors sending them the big bucks, those sponsors might end up feeling a bit entitled to some kickback once the revolution ends, and they might use the threat of cutting off that funding to get promises out of the revolutionaries."
+                                    p "But that puts the revolution in a tough spot, doesn't it? Depending on how critical the funding is for the revolution, you could hear demands from having a monopoly over a good to having a guaranteed position on the governing body to even becoming oligarchs of the new nation."
+                                    p "Plus, if the revolution's being funded from outside, they could be aiming to tenderize their meat before they eat it, so to speak."
+                                    r2 "Huh?"
+                                    p "They might wanna weaken something they want before a potential takeover, and what better way is there to do that than to have them fight amongst themselves? If the establishment wins, their troops are gonna be tired out, and you might even be able to get in the back door while they're busy fighting." 
+                                    p "Meanwhile, if the revolutionaries win, they've gotta set up a new nation, and they'll need your help to do it. Plus, their troops are likely to be weakened too, and the nation's probably got some pockets of resistance to the new order to deal with. Whether with distractions, demands, or just pure military might, you can dominate it."
+                                    r2 "I see... So what you're saying is that it's easy for unassociated entities to take power by funding the revolutionary movement."
+                                    r2 "What if the revolution was fundedd by individual revolutionaries, though?"
+                                    p "Well, I guess the issue there is that the same thing could happen pretty easily. Let's say there's some revolutionary who's got quite a bit of money. If they provide the revolutionary movement with that money, who's to say that they won't threaten to cut off the supply unless they get something in return?"
+                                    p ""
+
         "About that incident..." if (gw.oathBound):
             r2 "Yeah, I guess it does make sense to talk about what happened with that."
             p "Yup. It was certainly a weird experience."
