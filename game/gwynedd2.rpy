@@ -148,13 +148,17 @@ label gwyneddBreak2:
             menu: 
                 p "The idea of a revolution seems..."
                 "Intriguing":
-                    "a"
+                    "Placeholder discussion item A"
+                    "This text is not yet written. Please proceed to the bedroom."
+                    jump bedroom
                 "A bit scary":
-                    "b"
+                    "Placeholder discussion item B"
+                    "This text is not yet written. Please proceed to the bedroom."
+                    jump bedroom
                 "Ill-advised":
                     r2 "What do you mean, it seems ill-advised?"
                     menu:
-                        p "{i}What should I talk about?{/i}"
+                        p "{i}What should I talk about?{/i}" # Cults of personality could be good here too, and mentioning something more explicitly anti-revolution could be good as a way to allow the player to think about their stance
                         "Talk about the previous revolution":
                             p "I mean, think about it. After the last revolution here, what changed?"
                             r2 "Well, for one, there was an Assembly composed of representatives from the nobility and the common people alike. They made decisions by voting, where each representative had a singular vote and the majority decision was taken. For decisions that were yes/no and had a critical impact on the nation if yes was voted for, a 2/3 supermajority was needed."
@@ -180,6 +184,12 @@ label gwyneddBreak2:
                                     r2 "I mean, that's pretty interesting, but how does it relate to the revolution?"
                                     p "Well, the last revolution put into power a system that's basically set up in such a way that it's likely to create an oligarchy or dictatorship pretty rapidly."
                                     r2 "I mean, the fact that you've even thought this far makes me think that we've probably learned enough from that that we could probably avoid that error next time."
+                                    p "That is a good point, yeah..."
+                                    r2 "Well, that was certainly a delightful discussion we had!"
+                                    play sound "Bell.ogg"
+                                    r2 "And there's its end! See you tomorrow!"
+                                    p "Bye!"
+                                    jump bedroom
                                 "Talk about the issues with the revolution and its funding":
                                     p "Well, the revolution back then was funded and supported by the Levants, who used their dominance over the markets and their deep coffers to supply the revolution with all the goods they could ever need (at a slight discount), while keeping it out of the hands of the Skorg-Miloquises."
                                     p "That landed them on the Assembly after the revolution, which allowed them to keep expanding their influence and income until they were ready for siezing power."
@@ -196,7 +206,23 @@ label gwyneddBreak2:
                                     r2 "I see... So what you're saying is that it's easy for unassociated entities to take power by funding the revolutionary movement."
                                     r2 "What if the revolution was fundedd by individual revolutionaries, though?"
                                     p "Well, I guess the issue there is that the same thing could happen pretty easily. Let's say there's some revolutionary who's got quite a bit of money. If they provide the revolutionary movement with that money, who's to say that they won't threaten to cut off the supply unless they get something in return?"
-                                    p ""
+                                    p "If there's a couple funders, they might band together to make their threats more problematic for the revolution. After all, if they lose 10% of their funding, that's a pretty big hit, but it doesn't have anywhere near the weight of a potential loss of 40% of their funding."
+                                    p "If someone's providing militias, they can get their personal troops into the nation's military, which means they'll have guys on the inside for when they want things to go boom."
+                                    p "If the leader of the revolution's giving a lot of the funding, that weakens the power of external threats, but that leader could very well turn around and proclaim themselves dictator."
+                                    p "I guess about the only way would be if the revolution is funded in large part through anonymous donations. If nobody knows the donator, the donator can't threaten to cut off their supply, right?"
+                                    r2 "Wait, that wouldn't quite work, would it? Even if the revolution doesn't know who donated, the donator does. They could send an anonymous note, or break their own anonymity to the organization. Hell, it might even be worse, since with anonymous donations, just about anyone can claim to be the donator and the revolutionaries don't know who it is."
+                                    p "Huh, that's true. And a double-blind procedure of sorts would be highly unethical and probably involve sapping money from other things people donate to. After all, how do you make it so that the donator doesn't know who they're donating to?"
+                                    p "Hmm... Then maybe some kind of grassroots campaign? Ask the people to donate a small amount to the revolution?"
+                                    r2 "That could be good, but then whoever handles the donations is a weak point. They could very well cut the flow dry unless someone gives them something in return."
+                                    p "It's not quite as vulnerable of a position as having big donators, though, especially if they check the funds fast enough and find out that something's not right. It still has its risks, but I suppose it's probably the safest way to go about funding."
+                                    p "That said, though, how {b}do{/b} you get people to donate? Do you have someone knocking at people's doors asking them 'Have you heard of our liberator and savior the Revolution?' or something?"
+                                    r2 "I guess rallying donations could be a problem unless people are already wanting a revolution or there's some kind of beloved figurehead you can put up there. The danger of a well-known figurehead for the revolution is twofold, though. There's the risk of them developing a cult of personality, and there's the risk of them being known publicly compromising the movement."
+                                    p "Wow, planning a revolution's hard! I'm glad we don't have to do this outside of our brains."
+                                    r2 "Me too, I guess."
+                                    play sound "Bell.ogg"
+                                    r2 "Well, I guess that's the bell! See ya tomorrow!"
+                                    p "Bye!"
+                                    jump bedroom
 
         "About that incident..." if (gw.oathBound):
             r2 "Yeah, I guess it does make sense to talk about what happened with that."

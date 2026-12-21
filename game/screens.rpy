@@ -255,6 +255,7 @@ screen quick_menu():
             textbutton _("Q.Load") action QuickLoad()
             textbutton _("Prefs") action ShowMenu('preferences')
             textbutton _("Skip to End of Current Class") action Function(SkipClass)
+            textbutton _("Skip to a specific day's class") action Function(SkipDay)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
