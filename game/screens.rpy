@@ -786,6 +786,9 @@ screen preferences():
 
                         hbox:
                             bar value Preference("music volume")
+                            if sample_music:
+                                textbutton _("Test") action Play("music", sample_music)
+                                textbutton _("Stop") action Stop("music")
 
                     if config.has_sound:
 
