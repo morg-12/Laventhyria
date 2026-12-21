@@ -21,20 +21,24 @@ init python:
             jumpString = "break_[str(day)]"
         renpy.run(Confirm("Are you sure that you would like to skip this class?",Jump(jumpString)))
     def SkipDay():
+        buttonWorks = false
         # A function to skip forward to a certain day. This function is used by the newly added button that allows the player to skip to a specific day (or to a specific weekend, when the script for weekends is written).
-        weekendCheck = renpy.confirm("Is this day a weekend?")
-        if (weekendCheck):
-            daySkip = renpy.input("What week's weekend would you like to skip to?",allow = "0123456789")
+        if (not buttonWorks):
+            renpy.notify("Sorry, but this button is unavailable while we figure out why it causes game breaking bugs. Thank you for your patience.")
         else:
-            daySkip = renpy.input("What day's class would you like to skip to?",allow = "0123456789")
-        if (renpy.has_label("class_"+daySkip) and not weekendCheck):
-            renpy.run(Confirm(f"Are you sure that you would like to skip to the class on Day {daySkip}?",Jump("class_[daySkip]")))
-        elif (renpy.has_label("weekend_"+daySkip) and weekendCheck):
-            renpy.run(Confirm(f"Are you sure that you would like to skip to Week {daySkip}'s weekend?",Jump("weekend_[daySkip]")))
-        elif not weekendCheck:
-            renpy.notify(f"Day {daySkip} does not exist or has not been added yet.")
-        else: 
-            renpy.notify(f"Weekend {daySkip} does not exist or has not yet been added.")
+            weekendCheck = renpy.confirm("Is this day a weekend?")
+            if (weekendCheck):
+                daySkip = renpy.input("What week's weekend would you like to skip to?",allow = "0123456789")
+            else:
+                daySkip = renpy.input("What day's class would you like to skip to?",allow = "0123456789")
+            if (renpy.has_label("class_"+daySkip) and not weekendCheck):
+                renpy.run(Confirm(f"Are you sure that you would like to skip to the class on Day {daySkip}?",Jump("class_[daySkip]")))
+            elif (renpy.has_label("weekend_"+daySkip) and weekendCheck):
+                renpy.run(Confirm(f"Are you sure that you would like to skip to Week {daySkip}'s weekend?",Jump("weekend_[daySkip]")))
+            elif not weekendCheck:
+                renpy.notify(f"Day {daySkip} does not exist or has not been added yet.")
+            else: 
+                renpy.notify(f"Weekend {daySkip} does not exist or has not yet been added.")
     def matrixProblem(rightAnswers) -> list:
         numRows = len(rightAnswers)
         numCols = len(rightAnswers[0])

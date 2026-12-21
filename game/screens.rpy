@@ -256,8 +256,8 @@ screen quick_menu():
             textbutton _("Prefs") action ShowMenu('preferences')
             textbutton _("Skip to End of Current Class") action Function(SkipClass)
             # A button to skip to a specific day's class
-            # Temporarily disabled until I figure out how to fix the errors it's causing
-            # textbutton _("Skip to a specific day's class") action Function(SkipDay)
+            # Temporarily disabled until I figure out how to fix the errors it's causing by disabling its function through the method
+            textbutton _("Skip to a specific day's class") action Function(SkipDay)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
