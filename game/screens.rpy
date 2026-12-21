@@ -255,6 +255,7 @@ screen quick_menu():
             textbutton _("Q.Load") action QuickLoad()
             textbutton _("Prefs") action ShowMenu('preferences')
             textbutton _("Skip to End of Current Class") action Function(SkipClass)
+            # A button to skip to a specific day's class
             textbutton _("Skip to a specific day's class") action Function(SkipDay)
 
 
