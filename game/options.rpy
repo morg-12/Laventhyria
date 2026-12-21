@@ -56,7 +56,7 @@ define config.has_voice = True
 ## To allow the user to play a test sound on the sound or voice channel,
 ## uncomment a line below and use it to set a sample sound to play.
 define sample_music = "Background music WIP.ogg"
-# define config.sample_sound = "sample-sound.ogg"
+define config.sample_sound = "coin.ogg"
 # define config.sample_voice = "sample-voice.ogg"
 
 
