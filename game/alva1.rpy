@@ -15,7 +15,7 @@ label alvaBreak1:
             r1 "Ah, right. They call themselves the Revolutionary Pirates, right?"
             r1 "I think this country could use a revolution."
             r1 "The Levants certainly have been doing quite a bit to antagonize the common people."
-            call screen taskbringer(tupListAl1,taskAccList = ["I thought I was on task here, though..."],taskAccSpeaker = r1,taskAccAffChange = -0.01,taskAccChar = al)
+            call screen taskbringer(tupListAl1,r1,al,taskAccList = ["I thought I was on task here, though..."],taskAccAffChange = -0.01)
             '''menu:
                 "Would you like to use the Taskbringer?"
                 "Yes":

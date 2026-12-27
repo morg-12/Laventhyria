@@ -31,15 +31,7 @@ label alva1:
     r1 "My name is Alva Miloquis, and my family's holdings are in the county of Skorg."
     p "So you're..."
     r1 "Yeah, those Miloquises. Formerly the House of Skorg-Miloquis itself."
-    menu:
-        "Would you like to use the Taskbringer?"
-        "Yes":
-            $ renpy.say(r1,al.taskHandler())
-        "No":
-            r1 "This was my family's palace back in the day. I mean, it hasn't been for a loooooong time now."
-            r1 "Heck, we're lucky to have escaped with our lives, much less with a county our own and all that."
-            r1 "I'm actually kind of surprised that we've managed to remain nobility under the new system, but I guess we're not quite as indulgent as we were back in the old days."
-            r1 "Not like we're a branch of the Levants and can get bailed out of any financial crisis we find ourselves in or anything."  
+    call screen taskbringer(tupListIntroAl,r1,al)
     p "Huh."
     menu: 
         p "That's..."
