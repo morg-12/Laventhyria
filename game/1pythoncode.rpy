@@ -18,7 +18,7 @@ init python:
         if (day == 1):
             jumpString = "introductions"
         else:
-            jumpString = "break_[str(day)]"
+            jumpString = f"break_{str(day)}"
         renpy.run(Confirm("Are you sure that you would like to skip this class?",Jump(jumpString)))
     def SkipDay():
         buttonWorks = true
@@ -27,15 +27,18 @@ init python:
             renpy.notify("Sorry, but this button is unavailable while we figure out why it causes game breaking bugs. Thank you for your patience.")
         else:
             # weekendCheck = renpy.confirm("Is this day a weekend?")
+            oldDay = store.day
             weekendCheck = renpy.invoke_in_new_context(renpy.confirm,"Is this day a weekend?")
             if (weekendCheck):
                 daySkip = renpy.invoke_in_new_context(renpy.input,"What week's weekend would you like to skip to?",allow = "0123456789")
+                store.day = 5*int(daySkip)
             else:
                 daySkip = renpy.invoke_in_new_context(renpy.input,"What day's class would you like to skip to?",allow = "0123456789")
+                store.day = int(daySkip)
             if (renpy.has_label("class_"+daySkip) and not weekendCheck):
-                renpy.run(Confirm(f"Are you sure that you would like to skip to the class on Day {daySkip}?",Jump(f"class_{daySkip}")))
+                renpy.run(Confirm(f"Are you sure that you would like to skip to the class on Day {daySkip}?",Jump(f"class_{daySkip}"),no = SetVariable("store.day",oldDay)))
             elif (renpy.has_label("weekend_"+daySkip) and weekendCheck):
-                renpy.run(Confirm(f"Are you sure that you would like to skip to Week {daySkip}'s weekend?",Jump(f"weekend_{daySkip}")))
+                renpy.run(Confirm(f"Are you sure that you would like to skip to Week {daySkip}'s weekend?",Jump(f"weekend_{daySkip}"),no = SetVariable("store.day",oldDay)))
             elif not weekendCheck:
                 renpy.notify(f"Day {daySkip} does not exist or has not been added yet.")
             else: 
@@ -230,7 +233,7 @@ init python:
                 renpy.say(self.name,"Fine. Whatever. See if I care.")
             self.aff -= 0.1
             self.denied = true
-            renpy.jump("break_"+str(day))
+            renpy.jump(f"break_{str(day)}")
         def refuse(self):
             if (self.idNum != "004"):
                 for phrase in self.denialList:
@@ -246,7 +249,7 @@ init python:
                 if (self.numDenials >= 4):
                     for phrase in self.denialList[3]:
                         renpy.say(self.name,phrase)
-                renpy.jump("break_"+str(day))
+                renpy.jump(f"break_{str(day)}")
         def run(self, speed = 32.0):
             moveLeftIn = MoveTransition(16.0/speed,enter = offscreenleft)
             moveRightIn = MoveTransition(16.0/speed, enter = offscreenright)

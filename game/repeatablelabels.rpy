@@ -69,7 +69,7 @@ label spy:
     r1 "Acts fast, right? I call this one Azumarine. Your bosses aren't the only ones who have this on hand."
     with fade
     scene bg_dark
-    $ spyLab = ["alvaBreak"+str(day),"break_"+str(day)]
+    $ spyLab = [f"alvaBreak{str(day)}",f"break_{str(day)}"]
     call screen death(spyBut,spyLab,spyMes)
 label aroaceRoute:
     if aroaceRouteStarted:

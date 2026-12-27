@@ -44,6 +44,7 @@ label gwyneddBreak2:
             r2 "Oh! I remembered that there's this nice book I found recently. I think it's about a romance that forms between the heir to the Levant merchant family and the Skorgmiloquis heir during the revolution five hundred years ago!"
             p "Wait, really? That sounds pretty interesting!"
             r2 "Yeah! The really cool part for me is how the Levant heir, Ate Levant, struggles between her mission that she was gven by her father, that being to ensnare the crown princess, Menodora, and her growing feelings for her."
+            call screen taskbringer
             menu:
                 "Would you like to use the Taskbringer?"
                 "Yes":
@@ -212,6 +213,9 @@ label gwyneddBreak2:
                                     p "I suppose absolute dominance over a constantly expanding nation's government and trade is a pretty profitable family business, huh? Not to mention that they've got probably one of the best government protections for their monopoly. Since they're the government, they can crack down on the competition."
                                     p "With all that, just about anyone buying just about anything in Laventhyria is buying from the Levants or some Levant subsidiary. With that kind of market, they're already rolling in the dough."
                                     r2 "But if you wanna keep the population happy, you need to make them feel like there's benefits to your rule, too. As such, they might cut prices a bit lower to make it seem like there's a plus to their total control over just about every good in all Laventhyria."
+                                    r2 "It might hurt profits a bit, but with a nation that just keeps growing, bringing in new customers with every war of subjugation, the cash just doesn't stop flowing. They can afford to cut prices a bit to hype people up, and taking that loss'll probably boost their profits for a couple years and increase the population's goodwill towards them."
+                                    r2 "Of course, I doubt it would help at a time like now, when the people are absolutely fed up with the government and are demanding change."
+
                                     r2 "Well, that was certainly a delightful discussion we had!"
                                     play sound "Bell.ogg"
                                     r2 "And there's its end! See you tomorrow!"

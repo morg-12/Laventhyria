@@ -26,7 +26,7 @@ label hallBreak:
                     jump bedroom
         "Turn back":
             p "It seems a bit too eerie for my liking right now. Maybe later?"
-            jump expression "break_"+str(day)
+            jump expression f"break_{str(day)}"
 label hallway:
     "You keep moving, almost automatically. As you do, the void's call grows louder."
     "You check your watch. It's now past midnight. Looks like you won't be getting any sleep tonight."

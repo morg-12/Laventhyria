@@ -82,6 +82,28 @@ screen death(buttonNames,jumpLabels,deathMessage):
                 hover_background Solid("#eec2ff")
                 action Jump(jumpLabels[i]) 
                 xalign 0.5 
+screen taskbringer(taskDenialLisOTuples, taskAccList = [], taskAccSpeaker = nullCharacter, taskAccAffChange = 0.0, taskAccChar = nullChar):
+    default taskAccepted = false
+    vbox:
+        align(0.5,0.2)
+        text "Would you like to use the Taskbringer?"
+    vbox:
+        yalign 0.5
+        xalign 0.5
+        textbutton "Yes" action SetScreenVariable(taskAccepted,true)
+        textbutton "No" action SetScreenVariable(taskAccepted,false)
+    if (taskAccepted):
+        $ renpy.show(nullChar.ima)
+        $ renpy.say(taskAccSpeaker,taskAccChar.taskHandler())
+        if (len(taskAccList)>0):
+            for i, phrase in enumerate(taskAccList):
+                $ renpy.say(taskAccSpeaker,phrase)
+        $ taskAccChar.aff += taskAccAffChange
+    else:
+        for speaker,phrase in taskDenialLisOTuples:
+            $ renpy.say(speaker,phrase)
+
+
 '''screen matrixProblem(rightAnswers, numRows, numCols):
     
     vbox:

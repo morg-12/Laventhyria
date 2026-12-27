@@ -15,7 +15,8 @@ label alvaBreak1:
             r1 "Ah, right. They call themselves the Revolutionary Pirates, right?"
             r1 "I think this country could use a revolution."
             r1 "The Levants certainly have been doing quite a bit to antagonize the common people."
-            menu:
+            call screen taskbringer(tupListAl1,taskAccList = ["I thought I was on task here, though..."],taskAccSpeaker = r1,taskAccAffChange = -0.01,taskAccChar = al)
+            '''menu:
                 "Would you like to use the Taskbringer?"
                 "Yes":
                     $ renpy.say(r1,al.taskHandler())
@@ -26,7 +27,7 @@ label alvaBreak1:
                     r1 "The Levants are pretty good at appeasing the nobles, and they've basically got the wealthy commoners begging for their attention, but that does come at the expense of the poorer ones."
                     r1 "After all, it's very rare that an actually new house joins the nobility. Usually it's just a fallen noble house that's managed to get its act back together."
                     r1 "As such, seeing the rich people playing a game of musical chairs while they rot in poverty's probably not the best."
-            r1 "I don't quite agree with their ways, though..."
+            r1 "I don't quite agree with their ways, though..."'''
             r1 "The pirates, I mean."
             r1 "What good does destroying buildings even do? It just makes them look like a terrorist group..."
             r1 "I am also worried about what will happen if they succeed. If they're so anti-noble buildings, what'll happen to the nobles themselves? Will they just have them all tried by a kangaroo court and executed on the spot?"
