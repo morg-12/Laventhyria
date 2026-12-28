@@ -92,20 +92,8 @@ label hoshiBreak1:
             r3 "It's really strange, to be honest. I'm dealing with all of these new societal expectations and everyone expects me to act a certain way."
             r3 "Plus I'm not really sure what to think about anything."
             r3 "It's all so sudden..."
-            menu:
-                "Would you like to use the Taskbringer?"
-                "Yes":
-                    $ renpy.say(r3,ho.taskHandler())
-                "No":
-                    r3 "Like, before this we were a decently well off common family, and now, through some chance or fortune, we've become nobles."
-                    r3 "Like, we were well-off before, but we weren't {font=NotoSerifDisplay-Italic-VariableFont_wdth,wght.ttf} noble {/font} level well-off..."
-                    r3 "And now my family's gone from not really caring about our net worth to being obsessed with it and, well, it all feels so strange..."
-                    r3 "I guess that's part of the system, though?"
-                    r3 "I think there's also a whole bunch of movements against nobles that I just wasn't aware of before, but now I am because I have to be to stay safe."
-                    r3 "It feels like the world's suddenly gotten more dangerous for me."
-                    r3 "I know there's a lot of people out there who really don't like the nobility, and I'm not sure if they're going to care if I'm old nobility or new nobility."
-                    r3 "After all, to them, I'm nobility all the same, and nobility's what's been keeping them down."
-            r3 "Even if I say I became nobility by chance, that money could've helped them a ton, and now it's not."
+            call screen taskbringer(tupListHo1,r3,ho)
+            r3 "Even if I say I became nobility by chance, that money could've helped other people a ton, and now it's not."
             r3 "So there's people who want me dead and people who probably hate everything about my life."
             r3 "So I'd say I'm doing just great right about now..."
             play sound "Bell.ogg"

@@ -55,17 +55,7 @@ label gwy1:
     r2 "Hiya there, [pname]! I'm very glad to meet you!"
     r2 "My name's Gwynedd, and I'm one of those rare commoners who managed to get in off the big wheel of names."
     r2 "I do find it preeeetty unfair how they advertise it as '500 people get to go to this excluuuuuusive school! It could be any of you!' and then behind- no, not even behind our backs, in broad daylight, they sell off those spots to nobles."
-    menu:
-        "Would you like to use the Taskbringer?"
-        "Yes":
-            $ renpy.say(r2,gw.taskHandler())
-        "No":
-            r2 "To be honest, I'm quite tired of this whole separation between nobles and commoners. Like, it's not even about 'bloodlines' or whatever they used to justify it with anymore."
-            r2 "It's literally all about the money, and often, the only commoners who rise up and become nobles are either the merchants or the fallen nobles who got their act back together."
-            r2 "So it really is just a bunch of 'rich people trade places with other rich people and the poor stay where they are'."
-            r2 "I have heard rumors about some kind of 'People's Revolution' movement that's trying to cause some real change in here, and I'm kinda for it."
-            r2 "Now, I don't think that destroying the nobility's buildings like those Revolutionary Pirates or whoever are will cause something to change, but I guess it does send a message to the nobility that the common people have had enough."
-            r2 "I am scared that the nobles'll take it out on the rest of us commoners, though..."
+    call screen taskbringer(tupListIntroGw,r2,gw)
     r2 "Sooooooo... Yeah! Basically, I'm one of those 'rare common specimens' who sometimes manage to get into the school. Ugh, I hate that term, though."
     menu: 
         "It does seem rather annoying.":

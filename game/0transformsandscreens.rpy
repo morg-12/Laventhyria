@@ -92,10 +92,8 @@ screen taskbringer(taskDenialLisOTuples, taskAccSpeaker, taskAccChar, taskAccLis
             align(0.5,0.2)
             background "#212122"
             vbox:
-                
                 text "Would you like to use the Taskbringer?":
                     color "#aaa"
-                    
         vbox:
             yalign 0.5
             xalign 0.5
@@ -114,6 +112,7 @@ screen taskbringer(taskDenialLisOTuples, taskAccSpeaker, taskAccChar, taskAccLis
                 $ renpy.invoke_in_new_context(renpy.say,taskAccSpeaker,phrase)
         $ taskAccChar.aff += taskAccAffChange
         $ renpy.end_interaction("🖕")
+        # I got tired of dealing with a lot of renpy's nonsense so now it returns the middle finger emoji lol
     else:
         for speaker,phrase in taskDenialLisOTuples:
             $ renpy.invoke_in_new_context(renpy.say,speaker,phrase)

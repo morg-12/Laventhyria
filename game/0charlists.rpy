@@ -14,3 +14,8 @@ default hoDeny2 = ["Didn't you hear me earlier?","I don't want to talk to you.",
 default hoDeny3 = ["I thought that I had made myself clear.","Or can you simply not understand Modern Hyrian?","Well, I guess I'll repeat myself one last time.","Leave.","Me.","Alone."]
 default hoDeny4 = ["Are you going to keep trying to hurt me like this?","I'd really appreciate if you could please stop it and just leave me alone."]
 default hoDenies = [hoDeny1,hoDeny2,hoDeny3,hoDeny4]
+# Lists of r1, r2, and r3 for tup1
+default r1Tup = [r1 for i in range(100)]
+default r2Tup = [r2 for i in range(100)]
+default r3Tup = [r3 for i in range(100)]
+default dmTup = [dpc for i in range(100)]

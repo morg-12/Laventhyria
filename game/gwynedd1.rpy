@@ -63,22 +63,9 @@ label gwyneddBreak1:
             r2 "We'd probably be classified as being among the middle class. Doesn't exactly mean we get treated any different, though..."
             r2 "My parents work pretty long hours at the local noble lord's manor."
             r2 "It's usually secretarial work, which, I suppose, is better than the alternative."
-            menu:
-                "Would you like to use the Taskbringer?"
-                "Yes":
-                    $ renpy.say(r2,gw.taskHandler())
-                "No":
-                    r2 "It's apparently super boring, though... I guess we are preeeetty lucky, though."
-                    r2 "The noble governing our region actually bothers to pay us fairly and handles incident reports without significant bias."
-                    r2 "Of course, noble-commoner incidents do slightly tend to end up with a ruling in favor of the noble, but there's been plenty where the ruling is in favor of the commoner." 
-                    r2 "In such cases, they usually punish the noble with revocation of their status and, if they are a part of a noble house, the detachment of them from their house."
-                    r2 "A pretty effective punishment, I'd say, for nobles who think they can get away with anything because of their status."
-                    r2 "I believe if a noble is ruled against, the state confiscates half of their assets and redistributes them between the current petitioner and any others who have previously brought complaints against them."
-                    r2 "It's a pretty fair system. If a noble's found to have acted badly toward someone, half of their wealth is distributed to their victims."
-                    r2 "If the ruling is against the commoner, though, they usually just have them imprisoned. Not the best, in my opinion, but not as bad as in other areas, that's for sure."
-                    r2 "In noble-noble disputes, the issue is usually left up to the houses of the nobles, while in common-common conflicts, the one ruled against is usually sentenced to pay reparations to their victim."
+            call screen taskbringer(tupListGw1,r2,gw)
             r2 "Anyway, I am an only child, so it does get lonely sometimes. I have heard of families where having too many mouths to feed leads to less for everyone, so I suppose it's better than that."
-            r2 "That said, being middle class doesn't necessarily mean that we're moving up in the world. We do get paid fairly, but fairly just means every year, our family's gained another hundred thousand levants or two."
+            r2 "That said, being middle class doesn't necessarily mean that we're moving up in the world. We do get paid fairly, but fairly just means every year, our family's gained another hundred thousand or two."
             r2 "It's still a decent amount, but it's not like we're going to be nobles anytime soon."
             r2 "Being an only child does get lonely, though, especially with how long my parents' hours are..."
             r2 "I've gotten used to it, though, and I do have the neighborhood kids to play with! We do also have plenty of books for me to read when I get bored, and that boredom did mean that I could learn a lot of stuff!"
@@ -114,24 +101,7 @@ label gwyneddBreak1:
             r2 "They've reshaped the old system with the Assembly so much that you can barely tell that it's what it used to be at all."
             r2 "Like how now, they've got their noble cronies running stuff that used to be run by democratically elected officials and stuff."
             r2 "They run a tight ship, though. Nobles can't just be lazy or they'll get kicked out, while the rich commoners are clamoring for those noble spots."
-            menu:
-                "Would you like to use the Taskbringer?"
-                "Yes":
-                    $ renpy.say(r2,gw.taskHandler())
-                "No":
-                    r2 "So, in essence, everyone with wealth and power's begging to be noticed by the royals, while everyone else is too poor to do much."
-                    r2 "Despite all their work, though, there's still a revolution. I wonder if it scares them."
-                    r2 "They don't usually care about the lower classes, but maybe when those classes start blowing their stuff up, they'll care a bit more?"
-                    r2 "Hmm, what else?"
-                    r2 "Well, they've been doing a lot of warfaring recently. My guess is that they've probably gotten too many houses rising and not enough falling in recent years."
-                    r2 "That would mean that they're having to give away royal lands to some merchant family that's on the rise, and they probably aren't the biggest fans of that idea, so aggressive expansion could help..."
-                    r2 "How long can they keep it up, though? We've been non-stop at war for the past twenty years, and they've always been victories for the regime, but how long can they keep it up?"
-                    r2 "How many people are dying so that the Levants can crown the next Count of Nowherelandshire? If they make trade harder for the merchants, that goes against the idea of keeping them on your side, but if they don't, they'll always be running out of land."
-                    r2 "Not to mention that the common people are livid about how they have to keep on fighting for rich people to give other rich people land."
-                    r2 "In addition, the difference between the thresholds for commoners to rise and nobles to fall is pretty big, so it's not even that easy for someone to fall."
-                    r2 "It's a good system to keep the rich and powerful under your control while avoiding them becoming lazy, but I don't know if it can truly be considered sustainable."
-                    r2 "At some point, something's got to give, whether it's their capacity for war, their support from wealthy merchants, or their support from the populace."
-                    r2 "When it does, what will they sacrifice?"
+            call screen taskbringer(tupListGw2,r2,gw)
             r2 "They don't really seem to care much for the commoners, though, and that could be their downfall..."
             r2 "I wonder how the Revolutionary Pirates will do in their revolt. Will they be liberators, or a new set of oppressors?"
             r2 "It's a revolution of the common people, so I have hope, but you can't really let yourself have too much hope."

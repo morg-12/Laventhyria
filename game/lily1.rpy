@@ -136,31 +136,7 @@ label dmpBreak1:
             dpc "Meanwhile, every ten years, they must give more and more land away to the new rising nobles."
             dpc "Additionally, the people are growing tired of these wars. Laventhyria has a powerful military and its technology is on the bleeding edge, but even with that, they need people to run it."
             dpc "If the people are tired of these endless wars of expansion, I don't think that they can keep it going forever without risking a popular revolt."
-            menu:
-                "Would you like to use the Taskbringer?"
-                "Yes":
-                    $ renpy.say(dpc,dmp.taskHandler())
-                    dpc "I don't think I was off task, though?"
-                    $ dmp.aff -= 0.05
-                "No":
-                    dpc "Heck, even now, we have a pretty large revolt against the regime. That's probably at least a bit intimidating, especially with how they are struggling to apprehend them."
-                    dpc "Even if they stop expanding, however, the censuses will continue. More and more new nobles will be crowned, and with that, more and more land must be distributed."
-                    dpc "If the new counties are significantly smaller than those distributed to nobles of the past, the newly crowned nobility will be displeased. A large amount of noble displeasure with the regime could lead to a revolt of the nobility."
-                    dpc "Even if the Levants somehow manage to avoid both a common and a noble revolt when they stop their expansion, the lands available to the monarchy to grant to the nobility will decrease over time without anything to bolster them."
-                    dpc "In addition to that problem, there is the problem of outside aggression. If the Levants cease their expansion, it is quite possible that neighboring nations will view this as weakness on Laventhyria's part and attempt to reconquer their lost lands."
-                    dpc "This will force the Levants into a defensive war, which will go against the intent behind the ceasing of expansion. This will mean that war will resume again, causing even more displeasure amongst the populace, and since this would be a defensive war, there wouldn't even be conquests to boast of."
-                    dpc "In fact, this quandary is quite similar to the one that faced the House of Skorg-Miloquis about half a millennium ago. The constant defensive wars against nations pushing into the Hyrian core led to a mass revolt among all classes."
-                    dpc "The Levants are also the leading merchant house in the nation, so I don't think they will have as much issue with their coffers, and they have continued to satiate the nobility, so I doubt that is their greatest worry either."
-                    dpc "However, they have neglected the commoners, and this may be their greatest folly."
-                    dpc "The Revolutionary Pirates launch attacks on the buildings of the nobility. This causes terror about who could be next. Meanwhile, the regime's consistent failure to find and capture them creates an image of incompetence in the minds of the nobles."
-                    dpc "Meanwhile, their movement brings revolution and equality to the forefront of the people's minds. Even if this revolution should fail, the seeds of thought have been planted in the minds of the many, and they shall soon find root."
-                    dpc "So yeah, I'd basically say that Laventhyria as it is is doomed to perish. Maybe even soon."
-                    dpc "The Levants really should've not neglected the commoners, but you know..."
-                    dpc "I suppose nobles will be nobles. Too boastful of their own superiority, they believe others to be inferior without proper evidence."
-                    dpc "It is only natural that they should fall, and that a new realm should rise up from their ashes."
-                    dpc "I suppose the greatest hope of all of us is that this realm will be a democratic one, and that we should not fall back into the era of absolutism."
-                    dpc "I believe that the last revolution may have failed due to the presence of powerful backers with ulterior motives. I hope that this one shall not fall into the same trap."
-                    dpc "Money is, of course, endlessly alluring, but if gold's shine can be resisted, the nation will be all the better."
+            call screen taskbringer(tupListDm1,dpc,dmp)
             dpc "So, yeah! That's basically my views on the state of the nation!"
             dpc "Laventhyria as a state's probably done for, for one reason or the other, and I hope that what comes out the other end is a better nation, and not a worse one."
             jump bedroom

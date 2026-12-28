@@ -44,44 +44,28 @@ label gwyneddBreak2:
             r2 "Oh! I remembered that there's this nice book I found recently. I think it's about a romance that forms between the heir to the Levant merchant family and the Skorgmiloquis heir during the revolution five hundred years ago!"
             p "Wait, really? That sounds pretty interesting!"
             r2 "Yeah! The really cool part for me is how the Levant heir, Ate Levant, struggles between her mission that she was gven by her father, that being to ensnare the crown princess, Menodora, and her growing feelings for her."
-            call screen taskbringer
+            call screen taskbringer(tupListGw3,r2,gw,taskAccList = taskList,taskAccAffChange = -0.2)
             menu:
-                "Would you like to use the Taskbringer?"
-                "Yes":
-                    $ renpy.say(r2,gw.taskHandler())
-                    r2 "I thought you wanted to hear about my interests, though..."
-                    $ gw.aff -= 0.2
-                    r2 "Well, it's an interesting book."
-                "No":
-                    r2 "Of course, there's no records of there being a member of the House of Levant named Ate, so that part's almost certainly made up, but I do find it pretty cool how the author even added in an explanation for that in the ending parts."
-                    p "Oh, how so?"
-                    r2 "Well... Oh, it's a bit of a long story, but I'll try and go through it quickly. It's Menodora's birthday, and she's really deeply in love with Ate. Ate also likes her quite a bit, although she doesn't yet know how much."
-                    r2 "Ate gifts Menodora some throwing knives, since Ate's been trying to help Menodora discover her talents to help with her insecurities and together, they found out that she's a pretty precise thrower."
-                    r2 "Then Philocrates Levant, Ate's father and the father of the first king of Laventhyria after the state of emergency (which is actually supported by historical records) and his forces show up and capture Menodora. He gloats about how she fell right into his trap and Ate was only pretending to love her."
-                    r2 "So Menodora's heartbroken, and after Ate talks with her father, acting like the obedient agent of her faher's will she usually is, she feels really guilty about how much she hurt Menodora. Her father's ultimate goal in capturing Menodora was to use her to get to the Queen, and that's what happens. He now has the Queen under his control."
-                    r2 "So it's a pretty bad situation. Menodora's heeartbroken and in the prisons, and she's blaming herself for all the stuff that's happening to her mom and sister. Then Ate, who's been crying, comes in and confesses everything to Menodora, reminding her that she's an incredible person. Menodora breaks out of jail using the iron necklace Ate gave her and sneaks in through her window."
-                    r2 "From there, the two make a plan to save Menodora's mom and sister. They get them out, but they're being chased by the guards. The queen sacrifices herself so they can get away, but they're surrounded. Menodora throws a knife into Philocrates's eye, and they escape. As they're doing so, Philocrates curses Ate's name and tells his people to erase every trace of her."
-                    menu:
-                        p "Wow."
-                        "That was a pretty interesting story!":
-                            r2 "I do like it quite a bit. It has some pretty interesting action scenes, and I really like how Ate teases Menodora throughout their interactions. It's such a fun sort of relationship, at least in stories."
-                            r2 "Of course, it's not perfect. There's quite a bit of stuff that needs a bit of extrapolation to explain, and I feel like the Levant guards are WAY too incompetent for the personal guard of an incredibly wealthy merchant house."
-                            r2 "Overall, though, I do like it quite a bit. It probably does dramaticize the inner workings of the revolution a lot, though. I mean, how is it that Philocrates is so powerful in the revolution that he literally tells them when it's time to start the revolt, but after it ends, he can't even get the Assembly to name the country after his house?"
-                            r2 "I guess one thing I do like quite a bit is how, if you think about it, both Menodora and Ate are on their own journeys to find themselves, and each helps the other along on that journey. It's a really nice portrayal of a relationship, in my opinion."
-                            r2 "{size = 18}I think that's the kind of relationship I'd like to have...{/size}"
-                            $ gw.aff += 0.1
-                        "I do believe that that was some of the most inane and tiresome drivel I have heard in my life.":
-                            r2 "I suppose it's not for everyone. What I like is probably different from what you do. I do know that I have a tendency to focus a bit too much on my own enjoyment of something and not enough on its actual quality, so you're probably right on it being garbage."
-                            r2 "It is nice when someone likes something that you do and you can talk about it, but I suppose speaking from opposing viewpoints can be entertaining as well."
-                            r2 "It does hurt a bit when someone so ruthlessly criticizes something I like, but I should probably try and improve my view of it. After all, you're just stating your views on the thing. It's not like you're trying to hurt me {b}or{/b} the story with your criticism, and that's really something I need to realize, both with things like this and with criticism of my work."
-                            r2 "Thanks for helping me realize that a bit more."
-                            $ gw.aff += 0.05
-                            # r2 "Oh, right! I guess I would like to ask something, if you're willing to answer."
-                            # $ renpy.input("What parts of the story did you find unappealing?")
-                            # Possible feedback question about the story, probably better implemented through something out of game.
-                        "I do have some questions about it...":
-                            r2 "That makes sense. After all, I was trying not to take up too much of your time talking about it, so I skipped over a lot."
-                            jump storyquestions
+                p "Wow."
+                "That was a pretty interesting story!":
+                    r2 "I do like it quite a bit. It has some pretty interesting action scenes, and I really like how Ate teases Menodora throughout their interactions. It's such a fun sort of relationship, at least in stories."
+                    r2 "Of course, it's not perfect. There's quite a bit of stuff that needs a bit of extrapolation to explain, and I feel like the Levant guards are WAY too incompetent for the personal guard of an incredibly wealthy merchant house."
+                    r2 "Overall, though, I do like it quite a bit. It probably does dramaticize the inner workings of the revolution a lot, though. I mean, how is it that Philocrates is so powerful in the revolution that he literally tells them when it's time to start the revolt, but after it ends, he can't even get the Assembly to name the country after his house?"
+                    r2 "I guess one thing I do like quite a bit is how, if you think about it, both Menodora and Ate are on their own journeys to find themselves, and each helps the other along on that journey. It's a really nice portrayal of a relationship, in my opinion."
+                    r2 "{size = 18}I think that's the kind of relationship I'd like to have...{/size}"
+                    $ gw.aff += 0.1
+                "I do believe that that was some of the most inane and tiresome drivel I have heard in my life.":
+                    r2 "I suppose it's not for everyone. What I like is probably different from what you do. I do know that I have a tendency to focus a bit too much on my own enjoyment of something and not enough on its actual quality, so you're probably right on it being garbage."
+                    r2 "It is nice when someone likes something that you do and you can talk about it, but I suppose speaking from opposing viewpoints can be entertaining as well."
+                    r2 "It does hurt a bit when someone so ruthlessly criticizes something I like, but I should probably try and improve my view of it. After all, you're just stating your views on the thing. It's not like you're trying to hurt me {b}or{/b} the story with your criticism, and that's really something I need to realize, both with things like this and with criticism of my work."
+                    r2 "Thanks for helping me realize that a bit more."
+                    $ gw.aff += 0.05
+                    # r2 "Oh, right! I guess I would like to ask something, if you're willing to answer."
+                    # $ renpy.input("What parts of the story did you find unappealing?")
+                    # Possible feedback question about the story, probably better implemented through something out of game.
+                "I do have some questions about it...":
+                    r2 "That makes sense. After all, I was trying not to take up too much of your time talking about it, so I skipped over a lot."
+                    jump storyquestions
             jump storyend
         "What's your favorite thing about the nobility?":
             r2 "My favorite thing? Wow, you're not making this easy, are you?"
@@ -104,19 +88,7 @@ label gwyneddBreak2:
             r2 "However, someone who makes closer to three hundred thousand levants annually would have a 19% income tax, while someone making a million's gotta pay about 25% of their income."
             r2 "Of course, the people who're making that much will have their own ways of evading the tax, but the government offices do actively look for and shut down tax loopholes."
             r2 "We've also got some unemployment services and the like."
-            r2 "The local government provides people or families determined to have low income with checks that they can redeem at the local bank for money to keep themselves and/or their families alive."
-            r2 "They also get involved with ending a family's mortgage if they're found to be struggling to pay it off. They do, however, institute a smaller mortgage, which I'm not as much of a fan of."
-            r2 "They do need to keep funds coming in, so I can sort of see why they're doing it, but it does feel a little bit wrong."
-            r2 "They do also seem to have differing levels of property taxation based on the home's value and on the reported income of the occupier. Of course, it's reported income, so there's always the risk of those kinds of people underreporting to get out of it."
-            r2 "From what I hear, though, they're pretty good at noticing when something doesn't add up. Like, say, if someone's throwing parties with the upper class, but reports only making five hundred thousand levants annually. They've got some pretty strict penalties in place for those who do it, too."
-            r2 "The nobles and wealthy commoners don't exactly have much room to complain, either, since tax evasion is defrauding the government, and if you try and oppose restrictions, you look either like a defrauder yourself or like you support people defrauding the government."
-            r2 "Defrauding the government is considered treason, both legally and socially, and since a lot of the nobility is very nationalist, they would look down upon anyone who supported treasonous acts. Even if you don't get punished for the crime, you'd be shunned for life, basically."
-            r2 "It's a pretty effective barrier to keep nobles from opposing these taxation laws and the wealthy in general from trying to evade taxes. After all, if you're caught tax evading, not only will you be stripped of your title, holdings, and 90% of your fortune and banned from entering the nobility for two censuses, but your house's name will be spat upon for years."
-            r2 "Even if you do manage to drag yourself back up after all that, you'll never again be accepted amongst the nobility. Or at least, not unless you change your house name. Even then, the government keeps close tabs on anyone found to have commited treason in some form, so a name change won't get you past your ban."
-            r2 "And opposing these anti-tax evasion measures will draw the ire of your fellow nobles, and they'll be unlikely to view you favorably in the future. You might not notice it at first, but people will start not inviting you to parties, or you'll be blacklisted from noble societies."
-            r2 "Eventually, you'll find yourself all alone, and anyone who dares associate with you will suffer the consequences. I'm sure many nobles would consider this a fate worse than death, second only to being stripped of your titles and holdings."
-            r2 "As for the wealthy commoners, they're probably striving to become nobles themselves. As such, they obviously don't want to mess up their chances of getting into the upper circles before they're even in. If a common house is caught tax evading, 90% of their fortune is confiscated by the local governor and they are banned for two censuses."
-            r2 "For both nobles and commoners, the income confiscated is split between the local governor and the Levants, the central government. It's split 70-20, with the governor doing with the 70% as they wish. In our case, our local noble puts 90% of it into the government's welfare programs, taking 10% for themselves."
+            call screen taskbringer(tupListGw4,r2,gw)
             r2 "Coming back to our local noble, their strategy of using the nobility's disdain towards treason to keep the wealthy from protesting the punishment for tax evasion certainly seems like it would be an effective one, in my experience. The power of social norms sure is formidable, huh?"
             $ gw.hide(dis,true)
             $ player.show("idle",lefpos,dis,true)
@@ -128,26 +100,13 @@ label gwyneddBreak2:
             r2 "Of course, not every low income family underreports because of that, and it's possible that they might just be pretending to be low income while hoarding up their assets, but the local government does try and investigate that before throwing fingers around, at least for the lower income ones."
             r2 "It's still tax evasion, but if the government finds that they're doing it out of desperation instead of greed, they give them checks to hopefully help them get to a state where they can pay their taxes without having to hide things."
             r2 "It's a good system, and it's made our governor pretty popular with the people. I mean, it's not like there's much we could've done if they were unpopular, but I still appreciate them using their power to help the people they govern."
-            r2 "If the whole nation had people like them governing, maybe there wouldn't be a revolutionary movement. I'm not sure if that's good or bad, though."
-            r2 "The revolution intends to rise up against oppression from the nobility and elevate the common people from their position below the wealthy and the noble to stand on equal footing with them, so if we didn't have a revolution, we'd still be treated as inferior citizens."
-            r2 "On the other hand, the revolution, or at least the Revolutionary Pirates, are rather destructive in their methods, so that could potentially result in a strengthening of hostile feelings towards the nobility in the populace. If we had better nobles, we wouldn't have that kind of hatred festering, or at least not nearly to the same extent."
-            r2 "Then again, the governing nobles being good is no guarantee about their relatives, who would also be of noble descent. Even if every noble governor serves their subjects perfectly, there's no guarantee that other nobles won't be insufferable snobs. That could aggravate the populace just as much as a bad government."
-            r2 "Besides, even under the best of nobles, nobles would still have their special privileges. If you revoked those, there would surely be riots and revolts across the nation entire. And if the governing nobles are good, that doesn't guarantee the goodness of the Levants. In fact, the Levants would probably take advantage of that lack of demands to further enrich themselves."
-            r2 "So even if the governors are good, there's no guarantee that the monarchy or the other nobles will be good, and if either is bad, the populace will be sad. And mad."
-            r2 "Then a revolutionary movement would probably develop, even with those excellent governors. Maybe it would be less on the destructive side in comparison to the current one, but we don't know that for sure."
-            r2 "Besides, with the current nobility system, we'd still probably get more governing nobles in, and I don't know how it would be posible that every single head of a wealthy family in the nation is an amazing person. Even if it was, their heirs might not be good. Quite simply, it would be quite difficult to imagine a perfect nobility."
-            r2 "Even if their heirs and their heirs and so on were all good, there'd still probably be that whole issue of the influx of nobles. The nation would still have to keep up its rate of aggressive expansion to keep from falling apart from without and within, and that would mean we'd still have the constant war that the people have grown weary of."
-            r2 "So I guess it's possible that the entire nation having better governors wouldn't do anything to stop a revolution from forming. It would make life better for the people, though, at least for a little while. That would probably be nice."
-            r2 "Regardless, that's a massive fantasy, and there's no way that it's even remotely feasible. Besides, our governor's not perfect. There is, of course, the issue of the bias in rulings. It's a lot less than with other governors, but it's certainly still evident."
-            r2 "Plus, while many of the systems related to welfare are pretty even, the judicial system can be pretty bad, and there's definitely issues with the police system. It's said that a commoner caught stealing from a noble store could face up to twenty years, while a noble caught stealing from a common store usually gets off with a slap on the wrist."
-            r2 "These kinds of things do usually become legal cases, but with quite a bit of the judicial system being heavily biased toward the noble side of the disputes, it's unlikely you'll get anywhere with your case at first."
-            r2 "That said, the noble typically gets involved in these kinds of cases if they get appealed, and they're quite a bit less biased, but I feel like we shouldn't need the governing noble to get involved for the judicial system to not heavily bias against one group of people."
-            r2 "As for the whole stuff with commoners being stolen from by nobles, those courts usually rule for the noble before the governor gets involved, which matches with the whole theme of these courts being heavily biased towards the nobility. Those judges love them a good bit of pandering to the nobility, huh?"
+            call screen taskbringer(tupListGw5,r2,gw,taskAccList = ["I know the judicial system in my home county does have some pretty bad issues with being suuuuuuuper biased toward the nobility. Those judges seem to think quite a bit more about the nobility..."])
             r2 "Maybe if we had trials by a jury of our peers, it could be better? Except then that would mean that a noble would be tried by a jury of fellow nobles, so they'd probably always get off free. Hmm..."
             p "I suppose there's a lot that can't be fixed without abolishing this class-based society, huh?"
             r2 "It certainly seems like it, yeah. Of course, nobles probably aren't gonna be the most eager to give up all these privileges they have, so there'll probably have to be a revolution before we can achieve that goal."
+            p "A revolution, huh?"
             menu: 
-                p "The idea of a revolution seems..."
+                p "That seems..."
                 "Intriguing":
                     "Placeholder discussion item A"
                     "This text is not yet written. Please proceed to the bedroom."
@@ -215,10 +174,11 @@ label gwyneddBreak2:
                                     r2 "But if you wanna keep the population happy, you need to make them feel like there's benefits to your rule, too. As such, they might cut prices a bit lower to make it seem like there's a plus to their total control over just about every good in all Laventhyria."
                                     r2 "It might hurt profits a bit, but with a nation that just keeps growing, bringing in new customers with every war of subjugation, the cash just doesn't stop flowing. They can afford to cut prices a bit to hype people up, and taking that loss'll probably boost their profits for a couple years and increase the population's goodwill towards them."
                                     r2 "Of course, I doubt it would help at a time like now, when the people are absolutely fed up with the government and are demanding change."
-
-                                    r2 "Well, that was certainly a delightful discussion we had!"
+                                    r2 "If the people're livid about their governance and the neglect shown toward them, giving a 10% off discount isn't going to distract them from how you're ruining their lives to benefit the rich people."
+                                    p "It's certainly a problematic situation for the Levants, but one could say it's just the consequences of their actions."
+                                    r2 "True enough. If you neglect a certain group of people for centuries while providing benefits to those who already have power, you really shouldn't be surprised if they rise up against you, especially if it's a group as massive as the populace at large."
                                     play sound "Bell.ogg"
-                                    r2 "And there's its end! See you tomorrow!"
+                                    r2 "That was certainly a delightful conversation, and I did enjoy talking with you about it, but I guess it's time for us to part. Bye!"
                                     p "Bye!"
                                     jump bedroom
                                 "Talk about the issues with the revolution and its funding":
