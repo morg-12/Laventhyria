@@ -1,4 +1,4 @@
-image bg_classroom = Placeholder("bg","Classroom")
+image bg_classroom = "/images/bg_classroom.png"
 image bg_hallway = Placeholder("bg","Hallway")
 image bg_city = Placeholder("bg", "City")
 image bg_room = Placeholder("bg",text = "room")
